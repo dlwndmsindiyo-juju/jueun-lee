@@ -5,65 +5,45 @@ import { resume } from '../data/portfolio';
 import { resumeDocument } from '../data/resumeDocument';
 import './Resume.css';
 
+function ResumeEntry({ entry, nested = false }) {
+  const Heading = nested ? 'h6' : 'h5';
+
+  return (
+    <div className="resume-document__entry">
+      <Heading>{entry.title}</Heading>
+      {entry.period && <span className="resume-document__period">{entry.period}</span>}
+      {entry.paragraphs?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+      {entry.projects?.map((project) => <ResumeEntry key={project.title} entry={project} nested />)}
+    </div>
+  );
+}
+
 function ResumeDocument() {
   const content = resumeDocument;
   return (
     <div className="resume-document">
       <header>
         <span className="resume-document__label">이력서</span>
-        <p className="resume-document__job">지원 직무 · {content.jobTitle}</p>
         <h3>{content.name}</h3>
         <ul className="resume-document__info" role="list">
           {content.contacts.map((item) => <li key={item.label}>
             <span className="resume-document__info-label">{item.label}</span>
             <span><a href={item.href} {...(item.external ? { target: '_blank', rel: 'noreferrer' } : {})}>{item.value}</a></span>
           </li>)}
-          {content.personal.map((item) => <li key={item.label}>
-            <span className="resume-document__info-label">{item.label}</span><span>{item.value}</span>
-          </li>)}
         </ul>
       </header>
       <section aria-labelledby="resume-skills">
-        <h4 id="resume-skills">보유 스킬</h4>
+        <h4 id="resume-skills">보유 기술</h4>
         <ul className="resume-document__skills">
           {content.skills.map((skill) => <li key={skill}>{skill}</li>)}
         </ul>
       </section>
-      <section aria-labelledby="resume-introduction">
-        <h4 id="resume-introduction">자기소개</h4>
-        {content.introductions.map((item) => <div className="resume-document__entry" key={item.title}>
-          <h5>{item.title}</h5>
-          {item.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-        </div>)}
-      </section>
-      <section aria-labelledby="resume-experience">
-        <h4 id="resume-experience">경력사항</h4>
-        {content.experiences.map((item) => <div className="resume-document__entry" key={item.title}>
-          <div className="resume-document__entry-heading">
-            <h5>{item.title}</h5><span className="resume-document__period">{item.period}</span>
-          </div>
-          <p className="resume-document__organization">{item.organization}</p>
-          <ul>{item.items.map((text, index) => <li key={`${item.title}-${index}`}>{text}</li>)}</ul>
-        </div>)}
-      </section>
-      <section aria-labelledby="resume-education">
-        <h4 id="resume-education">교육사항</h4>
-        {content.education.map((item) => <div className="resume-document__entry" key={item.school}>
-          <div className="resume-document__entry-heading">
-            <h5>{item.school}</h5><span className="resume-document__period">{item.period}</span>
-          </div>
-          <p>{item.description}</p>
-        </div>)}
-      </section>
-      <section aria-labelledby="resume-certifications">
-        <h4 id="resume-certifications">자격증 및 어학</h4>
-        {content.certifications.map((item) => <div className="resume-document__entry" key={item.name}>
-          <div className="resume-document__entry-heading">
-            <h5>{item.name} · {item.grade}</h5><span className="resume-document__period">{item.date}</span>
-          </div>
-          <p>{item.issuer}</p>
-        </div>)}
-      </section>
+      {content.sections.map((section) => (
+        <section key={section.id} aria-labelledby={`resume-${section.id}`}>
+          <h4 id={`resume-${section.id}`}>{section.title}</h4>
+          {section.entries.map((entry) => <ResumeEntry key={entry.title} entry={entry} />)}
+        </section>
+      ))}
     </div>
   );
 }

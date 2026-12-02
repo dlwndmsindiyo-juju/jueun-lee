@@ -115,12 +115,6 @@
   line-height: 1.8;
 }
 
-.resume-document__job {
-  margin: 1.5rem 0 0;
-  color: var(--main-color);
-  font-weight: 600;
-}
-
 .resume-document h3 {
   margin: .25rem 0 1rem;
   font-size: 2rem;
@@ -142,7 +136,8 @@
   margin: 0 0 1rem;
 }
 
-.resume-document h5 {
+.resume-document h5,
+.resume-document h6 {
   font-size: 1.0625rem;
   margin: 0;
 }
@@ -195,7 +190,6 @@
   }
 }
 
-/* 워드 이력서 내용도 기존 문서의 색상·글자 크기·여백 규칙으로 표시합니다. */
 .resume-document__label { display: inline-block; padding: .25rem .625rem; border-radius: 999rem; background: #f2f4f7; color: #656a73; font-size: .8125rem; }
 .resume-document ul.resume-document__info { display: grid; list-style: none; padding: 0; gap: .625rem; margin: 1.5rem 0 0; font-size: .9375rem; }
 .resume-document__info > li { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: 1rem; }
@@ -222,8 +216,7 @@
   overflow-wrap: anywhere;
 }
 .resume-document__entry + .resume-document__entry { margin-top: 1.75rem; }
-.resume-document__entry-heading { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; flex-wrap: wrap; }
-.resume-document__period { color: #656a73; font-size: .875rem; }
+.resume-document__entry > .resume-document__entry { margin-top: .75rem; }
 .resume-document__organization { color: #656a73; font-size: .9375rem; }
 .resume-document__entry p { color: #343a43; word-break: keep-all; overflow-wrap: anywhere; text-wrap: pretty; }
 .resume-document__entry li + li { margin-top: .5rem; }
@@ -263,15 +256,8 @@
   margin-top: 1.75rem;
 }
 
-.resume-document__entry-heading {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-center;
-  gap: .5rem 1rem;
-  flex-wrap: wrap;
-}
-
 .resume-document__period {
+  display: block;
   color: #656a73;
   font-size: .875rem;
 }
@@ -290,6 +276,12 @@
 
 .resume-document__entry li+li {
   margin-top: .5rem;
+}
+
+:is(#resume-experience, #resume-part-time) ~ .resume-document__entry p {
+  margin-top: .25rem;
+  font-size: .875rem;
+  font-weight: 400;
 }
 
 @media (max-width: 48rem) {
