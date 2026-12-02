@@ -87,6 +87,11 @@
   background: #eff0f2;
 }
 
+.resume-dialog__close:hover {
+  background: var(--text-primary-color);
+  color: #eff0f2;
+}
+
 .resume-dialog__body {
   flex: 1;
   min-height: 0;
@@ -195,7 +200,7 @@
 .resume-document ul.resume-document__info { display: grid; list-style: none; padding: 0; gap: .625rem; margin: 1.5rem 0 0; font-size: .9375rem; }
 .resume-document__info > li { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: 1rem; }
 .resume-document__info-label { color: #656a73; }
-.resume-document__info a { color: #343a43; text-decoration-color: #c5cbd5; text-underline-offset: .2em; }
+.resume-document__info a { color: #343a43; text-decoration: none; }
 .resume-document__info a:hover { color: var(--main-color); }
 .resume-document ul.resume-document__skills {
   display: flex;

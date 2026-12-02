@@ -185,7 +185,13 @@
   font-size: 0.875rem;
   font-weight: 700;
   text-decoration: none;
-  transition: transform .35s var(--ease);
+  transition: transform .35s var(--ease), background-color .2s, color .2s;
+}
+
+.pcard__cta:hover,
+.pcard__cta:focus-visible {
+  background-color: var(--pc-main);
+  color: var(--secondary-color);
 }
 
 .pcard__cta:hover {

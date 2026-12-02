@@ -96,7 +96,7 @@ export const projects = {
       items: [
         {
           id: 'balenciaga', title: 'BALENCIAGA',
-          roleLabel: '프론트엔드 · 헤더·서브페이지',
+          roleLabel: '웹 디자인 및 퍼블리싱 · 헤더·서브페이지',
           cardSummary: '브랜드 분위기를 유지하며 헤더, 여성 상의 목록과 뉴욕 캠페인 화면을 구현했습니다.',
           subtitle: '01 / 발렌시아가 리뉴얼 프로젝트',
           summary: projectDetails.balenciaga.summary,
@@ -107,7 +107,7 @@ export const projects = {
         },
         {
           id: 'apple-tv', title: 'Apple TV',
-          roleLabel: '팀장 · 프론트엔드 메인 개발',
+          roleLabel: '팀장 · 프론트엔드 메인 개발 90%',
           cardSummary: '로그인·검색·프로필별 찜 목록과 AI 추천 기능을 구현한 OTT 리뉴얼입니다.',
           subtitle: '02 / Apple TV OTT 리뉴얼 프로젝트',
           summary: projectDetails['apple-tv'].summary,
@@ -118,8 +118,8 @@ export const projects = {
         },
         {
           id: 'razer', title: 'Razer',
-          roleLabel: '팀장 · 프론트엔드 메인 개발',
-          cardSummary: '상품 탐색을 단순화하고 Blender로 만든 3D 모델로 제품을 살펴볼 수 있게 구성한 게이밍 기어 쇼핑몰입니다.',
+          roleLabel: '팀장 · 메인 개발 기여도 100%',
+          cardSummary: '쇼핑·고객지원 챗봇과 3D 제품 미리보기를 구현한 게이밍 기어 쇼핑몰 리뉴얼입니다.',
           subtitle: '03 / Razer 게이밍 기어 쇼핑몰 리뉴얼 프로젝트',
           summary: projectDetails.razer.summary,
           stack: projectDetails.razer.stack,

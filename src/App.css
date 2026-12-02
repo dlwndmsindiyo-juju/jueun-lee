@@ -404,6 +404,12 @@
   font-size: 0.75rem;
 }
 
+.hero-homepage__controls button:hover {
+  background: var(--text-primary-color);
+  border-color: var(--text-primary-color);
+  color: var(--body-background);
+}
+
 .is-ready .hero-homepage__labels,
 .is-ready .hero-homepage__controls {
   opacity: 0;
@@ -593,13 +599,25 @@ html {
   border: 0;
   border-radius: 0.625rem;
   background: var(--main-color);
+  color: var(--secondary-color);
+  box-shadow: inset 0 0 0 0.0625rem var(--main-color);
 }
 
-.site-header__toggle img,
+.site-header__toggle:hover {
+  background: var(--secondary-color);
+  color: var(--main-color);
+}
+
+.site-header__toggle-icon,
 .site-header__toggle svg {
   display: block;
   width: 1.3125rem;
   height: 1.3125rem;
+}
+
+.site-header__toggle-icon {
+  background: currentColor;
+  mask: url('./assets/ham.svg') center / contain no-repeat;
 }
 
 @media (max-width: 64rem) {
@@ -1090,7 +1108,13 @@ html {
   opacity: 0;
   transform: translateY(0.75rem);
   pointer-events: none;
-  transition: opacity .3s, transform .3s;
+  box-shadow: inset 0 0 0 0.0625rem var(--main-color);
+  transition: opacity .3s, transform .3s, background-color .2s, color .2s;
+}
+
+.to-top:hover {
+  background: var(--secondary-color);
+  color: var(--main-color);
 }
 
 .to-top.is-visible {

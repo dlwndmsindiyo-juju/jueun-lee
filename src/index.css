@@ -48,6 +48,11 @@ a {
     -webkit-tap-highlight-color: transparent;
 }
 
+a:hover,
+button:hover {
+    text-decoration: none;
+}
+
 button {
     font: inherit;
     color: inherit;

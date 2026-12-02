@@ -1,4 +1,6 @@
+import { useRef } from 'react';
 import { Link } from 'react-router-dom';
+import useScrollHighlight from '../hooks/useScrollHighlight';
 import DetailNav from './DetailNav';
 import WebsiteLink from './WebsiteLink';
 import './ProjectDetailContent.css';
@@ -10,8 +12,16 @@ const NAV_ITEMS = [
   { id: 'detail-next', label: '앞으로 개선할 점', mobileLabel: '개선' },
 ];
 
+function HighlightedText({ text }) {
+  return text.split(/\[\[([^\]]+)\]\]/).map((part, index) => (
+    index % 2 ? <mark key={index} className="profile-highlight">{part}</mark> : part
+  ));
+}
+
 // 모든 프로젝트가 공유하는 상세 레이아웃. 프로젝트별 내용은 data에서 전달합니다.
 export default function ProjectDetailContent({ project }) {
+  const detailRef = useRef(null);
+  useScrollHighlight(detailRef, '.profile-highlight');
   const hasCases = project.cases?.length > 0;
   const hasNext = Boolean(project.nextSummary);
   const navItems = NAV_ITEMS.filter(({ id }) => {
@@ -21,7 +31,7 @@ export default function ProjectDetailContent({ project }) {
   });
 
   return (
-    <main className="case-study" id="home">
+    <main className="case-study" id="home" ref={detailRef}>
       <DetailNav items={navItems} />
       <section className="case-study__intro case-study__inner" id="detail-intro">
         <nav className="case-study__breadcrumb" aria-label="현재 위치">
@@ -41,10 +51,11 @@ export default function ProjectDetailContent({ project }) {
       </section>
       <section className="case-study__role case-study__inner" id="detail-role">
         <h2>담당한 작업</h2>
-        <p>{project.role}</p>
+        <p><HighlightedText text={project.role} /></p>
+        {project.roleHighlight && <p><strong>{project.roleHighlight}</strong></p>}
         {project.duties.length > 0 && <>
           <h3>주요 작업</h3>
-          <ul>{project.duties.map((duty) => <li key={duty}>{duty}</li>)}</ul>
+          <ul>{project.duties.map((duty) => <li key={duty}><HighlightedText text={duty} /></li>)}</ul>
         </>}
       </section>
       {hasCases && (
@@ -54,38 +65,55 @@ export default function ProjectDetailContent({ project }) {
             <p>{project.processFlow || '문제 → 원인 분석 → 해결 방법 → 검증 → 배운 점'}</p>
             <p>{project.processDescription || '역할 설명보다 원인을 좁혀간 판단과 해결 과정, 배운 점을 중심으로 읽을 수 있도록 구성했습니다.'}</p>
           </div>
-          {project.cases.map((item, index) => (
+          {project.cases.map((item) => (
             <section className="case-study__case" key={item.title}>
               <div className="case-study__inner">
-                <h3><span>{String(index + 1).padStart(2, '0')}</span> {item.title}</h3>
+                <h3>{item.title}</h3>
                 <ul className="case-study__steps" role="list">{item.steps.map(([label, body]) => (
                   <li className="case-study__step" key={label}>
                     <span className="case-study__step-term"><span className="case-study__step-label">{label}</span></span>
-                    <p className="case-study__step-body">{body}</p>
+                    <p className="case-study__step-body"><HighlightedText text={body} /></p>
                   </li>
                 ))}</ul>
                 <aside className="case-study__lesson">
                   <h4>{project.lessonLabel || '이 경험에서 배운 점'}</h4>
-                  <p>{item.lesson}</p>
+                  <p><HighlightedText text={item.lesson} /></p>
                 </aside>
-                {item.details?.length > 0 && <details className="case-study__details">
-                  <summary>관련 코드와 확인 항목</summary>
-                  <ul className="case-study__steps" role="list">{item.details.map(([label, body]) => (
-                    <li className="case-study__step" key={label}>
-                      <span className="case-study__step-term">{label}</span>
-                      <p className="case-study__step-body">{body}</p>
-                    </li>
-                  ))}</ul>
-                </details>}
               </div>
             </section>
           ))}
+          {project.relatedCode?.length > 0 && (
+            <div className="case-study__references case-study__inner">
+              <table>
+                <caption>
+                  관련 코드
+                  <span className="case-study__window-dots" aria-hidden="true">
+                    <span />
+                    <span />
+                    <span />
+                  </span>
+                </caption>
+                <thead>
+                  <tr><th scope="col">기능</th><th scope="col">파일 경로</th></tr>
+                </thead>
+                <tbody>
+                  {project.relatedCode.map(({ feature, paths }) => (
+                    <tr key={feature}>
+                      <th scope="row">{feature}</th>
+                      <td>{paths.map((path) => <code key={path}>{path}</code>)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
         </section>
       )}
       <section className="case-study__next case-study__inner" id="detail-next">
         {hasNext && <>
           <h2>앞으로 개선할 점</h2>
-          <p>{project.nextSummary}</p>
+          <p><HighlightedText text={project.nextSummary} /></p>
+          {project.nextReflection && <p><HighlightedText text={project.nextReflection} /></p>}
         </>}
         <Link to="/#project">프로젝트 섹션으로 돌아가기</Link>
       </section>

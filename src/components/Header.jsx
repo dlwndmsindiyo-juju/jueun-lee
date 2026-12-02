@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import hamIcon from '../assets/ham.svg';
 import { getHeaderHeight, getRootFontSize } from '../utils/layout';
 
 const MENUS = [
@@ -82,10 +81,10 @@ export default function Header() {
           <span className="sr-only">{open ? '메뉴 닫기' : '메뉴 열기'}</span>
           {open ? (
             <svg viewBox="0 0 21 21" fill="none" aria-hidden="true">
-              <path d="M5.5 5.5l10 10M15.5 5.5l-10 10" stroke="white" strokeLinecap="round" />
+              <path d="M5.5 5.5l10 10M15.5 5.5l-10 10" stroke="currentColor" strokeLinecap="round" />
             </svg>
           ) : (
-            <img src={hamIcon} alt="" />
+            <span className="site-header__toggle-icon" aria-hidden="true" />
           )}
         </button>
       </div>

@@ -18,7 +18,7 @@
   transition: background-color .2s, color .2s;
 }
 .website-link svg { flex-shrink: 0; }
-.website-link:hover, .website-link:focus-visible, .website-link:active { background: #e8efff; color: var(--main-color); }
+.website-link:hover, .website-link:focus-visible, .website-link:active { background: #555b65; color: #eff0f2; }
 .case-study__website-link {
   margin-bottom: 1.5rem;
   border: 0.0625rem solid currentColor;
@@ -28,7 +28,7 @@
 
 .case-study__website-link:hover,
 .case-study__website-link:focus-visible,
-.case-study__website-link:active { background: transparent; text-decoration: underline; }
+.case-study__website-link:active { background: var(--main-color); color: var(--secondary-color); border-color: var(--main-color); }
 @media (max-width: 48rem) {
   .website-link { font-size: .8125rem; padding: .5rem .625rem; }
 }
