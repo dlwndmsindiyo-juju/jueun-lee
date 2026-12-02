@@ -31,7 +31,7 @@ export const skills = {
   description: '프로젝트에서 사용한 기술과 작업 도구입니다.',
   groups: [
     {
-      label: '웹 개발',
+      label: 'Language / Framework / Library',
       items: [
         { name: 'HTML', icon: htmlIcon, strong: true },
         { name: 'CSS', icon: cssIcon, strong: true },
@@ -48,7 +48,7 @@ export const skills = {
       ],
     },
     {
-      label: '디자인 · 협업 도구',
+      label: 'Tools / Analytics / Plugins',
       items: [
         { name: 'Figma', icon: figmaIcon },
         { name: 'Photoshop', icon: psIcon },

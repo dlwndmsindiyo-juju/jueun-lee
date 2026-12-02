@@ -38,7 +38,7 @@ function ProjectCard({ item, order }) {
 
           <div className="pcard__stack">
             {stack.length > 0 && (
-              <ul className="pcard__chips">
+              <ul className="pcard__chips" aria-label="기술 스택">
                 {stack.map((tech) => <li key={tech}>{tech}</li>)}
               </ul>
             )}

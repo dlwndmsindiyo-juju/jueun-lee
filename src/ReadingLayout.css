@@ -174,18 +174,6 @@
   margin-top: .75rem;
 }
 
-.pcard__chips {
-  gap: .375rem .5rem;
-}
-
-.pcard__chips li {
-  padding: .25rem .5rem;
-  font-size: .875rem;
-  line-height: 1.5;
-  border: 0;
-  color: #555b65;
-}
-
 .pcard__note {
   font-size: .875rem;
   line-height: 1.7;
@@ -435,10 +423,6 @@
 
   .pcard__sum {
     font-size: 1rem;
-  }
-
-  .pcard__chips li {
-    background: #f2f4f7;
   }
 
   .section.project.project--cards .project-group+.project-group {
