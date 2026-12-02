@@ -22,6 +22,7 @@ import zustandIcon from '../assets/skills/zustand.svg';
 import vercelIcon from '../assets/skills/vercel.svg';
 import balenciagaCard from '/images/carousel/balenciaga.jpg';
 import appleTvImage from '/images/carousel/apple-tv.jpg';
+import torridenImage from '/images/carousel/torriden.jpg';
 import razerImage from '/images/carousel/razer.webp';
 import { projectDetails } from './projectDetails';
 
@@ -134,12 +135,12 @@ export const projects = {
       items: [
         {
           id: 'torriden', title: 'TORRIDEN',
-          roleLabel: '개인 프로젝트 · UI 설계',
-          cardSummary: '피부 고민별 제품 탐색과 풀스크린 브랜드 스토리를 설계한 스킨케어 브랜드 사이트 시안입니다.',
-          subtitle: '토리든 브랜드 사이트 디자인',
+          roleLabel: '개인 프로젝트 · UI 설계 및 개발',
+          cardSummary: '브랜드가 가지고 있는 정체성과 스토리를 가지고 UI를 설계하여 제작한 브랜드 홍보 사이트 제작 프로젝트입니다.',
+          subtitle: '토리든 브랜드 사이트 제작 프로젝트',
           summary: projectDetails.torriden.summary,
           stack: projectDetails.torriden.stack,
-          image: projectDetails.torriden.image,
+          image: torridenImage,
           detailHref: '/project/torriden',
         },
       ],
@@ -159,10 +160,10 @@ export const footer = {
   menuTitle: 'MENU',
   menu: [
     { label: 'Home', href: '#home' },
+    { label: 'Project', href: '#project' },
     { label: 'Skills', href: '#skills' },
     { label: 'Education', href: '#education' },
-    { label: 'Project', href: '#project' },
-    { label: 'Connect', href: '#connect' },
+    { label: 'Resume', href: '#resume' },
   ],
   connectTitle: 'CONNECT',
   connect: [
