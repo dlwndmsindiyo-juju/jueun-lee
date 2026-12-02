@@ -84,7 +84,7 @@
 .case-study__breadcrumb li { display: inline-flex; gap: .625rem; align-items: center; }
 .case-study__breadcrumb li:not(:last-child)::after { content: '→'; color: #8a8a8a; }
 .case-study__breadcrumb a { color: inherit; text-decoration: none; }
-.case-study__breadcrumb a:hover { color: var(--main-color); text-decoration: underline; }
+.case-study__breadcrumb a:hover { color: var(--main-color); }
 .case-study__breadcrumb [aria-current='page'] { color: var(--main-color); font-weight: 600; }
 .case-study__step-term { font-size: 1.25rem; }
 .case-study__step-body, .case-study__lesson p { font-size: 1.125rem; line-height: 1.85; color: #30343a; }

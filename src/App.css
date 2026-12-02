@@ -1065,10 +1065,6 @@ html {
   text-decoration: none;
 }
 
-.connect__list a:hover {
-  text-decoration: underline;
-}
-
 /* ---------- To top (sticky 레일: 따라다니다 main 끝에서 정지) ---------- */
 .to-top-rail {
   position: sticky;
@@ -1140,10 +1136,6 @@ html {
 .site-footer a {
   color: #fff;
   text-decoration: none;
-}
-
-.site-footer a:hover {
-  text-decoration: underline;
 }
 
 .site-footer__big {

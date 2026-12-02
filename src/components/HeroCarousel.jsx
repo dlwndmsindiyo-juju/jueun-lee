@@ -8,7 +8,7 @@ const SERVICES = [
   { name: 'BALENCIAGA', href: '#balenciaga', image: '/images/carousel/balenciaga.jpg' },
   { name: 'Apple TV', href: '#apple-tv', image: '/images/carousel/apple-tv.jpg' },
   { name: 'Razer', href: '#razer', image: projectDetails.razer.image },
-  { name: 'TENPERCENT · 개인 프로젝트', href: '#tenpercent', image: '/images/carousel/tenpercent.jpg' },
+  { name: 'TORRIDEN · 개인 프로젝트', href: '#torriden', image: projectDetails.torriden.image },
 ];
 const COUNT = SERVICES.length * 3; // 네 프로젝트를 3번 반복해 원형으로 배치
 const CARDS = Array.from({ length: COUNT }, (_, i) => SERVICES[i % SERVICES.length]);

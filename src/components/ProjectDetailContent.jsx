@@ -7,7 +7,7 @@ const NAV_ITEMS = [
   { id: 'detail-intro', label: '프로젝트 소개', mobileLabel: '소개' },
   { id: 'detail-role', label: '담당한 작업', mobileLabel: '담당' },
   { id: 'detail-process', label: '문제 해결 과정', mobileLabel: '문제 해결' },
-  { id: 'detail-next', label: '보완할 점', mobileLabel: '보완' },
+  { id: 'detail-next', label: '앞으로 개선할 점', mobileLabel: '개선' },
 ];
 
 // 모든 프로젝트가 공유하는 상세 레이아웃. 프로젝트별 내용은 data에서 전달합니다.
@@ -84,7 +84,7 @@ export default function ProjectDetailContent({ project }) {
       )}
       <section className="case-study__next case-study__inner" id="detail-next">
         {hasNext && <>
-          <h2>더 개선할 부분</h2>
+          <h2>앞으로 개선할 점</h2>
           <p>{project.nextSummary}</p>
         </>}
         <Link to="/#project">프로젝트 섹션으로 돌아가기</Link>

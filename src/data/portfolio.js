@@ -22,7 +22,7 @@ import zustandIcon from '../assets/skills/zustand.svg';
 import vercelIcon from '../assets/skills/vercel.svg';
 import balenciagaCard from '/images/carousel/balenciaga.jpg';
 import appleTvImage from '/images/carousel/apple-tv.jpg';
-import tenpercentImage from '/images/carousel/tenpercent.jpg';
+import razerImage from '/images/carousel/razer.webp';
 import { projectDetails } from './projectDetails';
 
 export const skills = {
@@ -97,7 +97,7 @@ export const projects = {
           id: 'balenciaga', title: 'BALENCIAGA',
           roleLabel: '프론트엔드 · 헤더·서브페이지',
           cardSummary: '브랜드 분위기를 유지하며 헤더, 여성 상의 목록과 뉴욕 캠페인 화면을 구현했습니다.',
-          subtitle: 'TEAM PROJECT 01 / 브랜드 웹사이트',
+          subtitle: '01 / 발렌시아가 리뉴얼 프로젝트',
           summary: projectDetails.balenciaga.summary,
           stack: projectDetails.balenciaga.stack,
           image: balenciagaCard,
@@ -108,7 +108,7 @@ export const projects = {
           id: 'apple-tv', title: 'Apple TV',
           roleLabel: '팀장 · 프론트엔드 메인 개발',
           cardSummary: '로그인·검색·프로필별 찜 목록과 AI 추천 기능을 구현한 OTT 리뉴얼입니다.',
-          subtitle: 'TEAM PROJECT 02 / OTT 리뉴얼',
+          subtitle: '02 / Apple TV OTT 리뉴얼 프로젝트',
           summary: projectDetails['apple-tv'].summary,
           stack: projectDetails['apple-tv'].stack,
           image: appleTvImage,
@@ -119,10 +119,10 @@ export const projects = {
           id: 'razer', title: 'Razer',
           roleLabel: '팀장 · 프론트엔드 메인 개발',
           cardSummary: '상품 탐색을 단순화하고 Blender로 만든 3D 모델로 제품을 살펴볼 수 있게 구성한 게이밍 기어 쇼핑몰입니다.',
-          subtitle: 'TEAM PROJECT 03 / 게이밍 기어 사이트 리뉴얼',
+          subtitle: '03 / Razer 게이밍 기어 쇼핑몰 리뉴얼 프로젝트',
           summary: projectDetails.razer.summary,
           stack: projectDetails.razer.stack,
-          image: projectDetails.razer.image,
+          image: razerImage,
           detailHref: '/project/razer',
           detailLabel: '프로젝트 자세히 보기',
           link: projectDetails.razer.link,
@@ -133,14 +133,14 @@ export const projects = {
       label: '02 / PERSONAL PROJECT',
       items: [
         {
-          id: 'tenpercent', title: 'TENPERCENT',
+          id: 'torriden', title: 'TORRIDEN',
           roleLabel: '개인 프로젝트 · UI 설계',
-          cardSummary: '메인·메뉴·매장 찾기 화면과 반응형 기준, 공통 UI를 설계했습니다.',
-          subtitle: 'PERSONAL PROJECT 01 / 커피 브랜드 클론 코딩',
-          summary: projectDetails.tenpercent.summary,
-          stack: projectDetails.tenpercent.stack,
-          image: tenpercentImage,
-          detailHref: '/project/tenpercent',
+          cardSummary: '피부 고민별 제품 탐색과 풀스크린 브랜드 스토리를 설계한 스킨케어 브랜드 사이트 시안입니다.',
+          subtitle: '토리든 브랜드 사이트 디자인',
+          summary: projectDetails.torriden.summary,
+          stack: projectDetails.torriden.stack,
+          image: projectDetails.torriden.image,
+          detailHref: '/project/torriden',
         },
       ],
     },
@@ -159,10 +159,10 @@ export const footer = {
   menuTitle: 'MENU',
   menu: [
     { label: 'Home', href: '#home' },
-    { label: 'Project', href: '#project' },
     { label: 'Skills', href: '#skills' },
     { label: 'Education', href: '#education' },
-    { label: 'Resume', href: '#resume' },
+    { label: 'Project', href: '#project' },
+    { label: 'Connect', href: '#connect' },
   ],
   connectTitle: 'CONNECT',
   connect: [
