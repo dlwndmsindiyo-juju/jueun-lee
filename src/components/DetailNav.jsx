@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import './DetailNav.css';
 import { getHeaderHeight, getRootFontSize, toRem } from '../utils/layout';
+import { delay } from '../hooks/reveal';
 
 /**
  * 프로젝트 상세 페이지 섹션 목차 + 읽기 진행률.
@@ -99,6 +100,7 @@ export default function DetailNav({ items }) {
             <button
               key={it.id}
               type="button"
+              style={delay(i * 0.12)}
               ref={(el) => (btnRefs.current[i] = el)}
               aria-current={i === active ? 'true' : undefined}
               onClick={() => go(it.id)}
@@ -116,6 +118,7 @@ export default function DetailNav({ items }) {
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={pct}
+          style={delay(items.length * 0.12)}
         >
           <svg viewBox="0 0 48 48" aria-hidden="true">
             <circle className="t" cx="24" cy="24" r="20" />
