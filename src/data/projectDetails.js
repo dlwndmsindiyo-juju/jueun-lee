@@ -340,16 +340,19 @@ export const projectDetails = {
     "kicker": "PERSONAL PROJECT 01",
     "summary": "토리든의 제품에서 시작해 브랜드와 회사를 이해하는 사이트를 기획하고 디자인했습니다. 피부 고민별 제품 탐색, 제품을 만드는 기준, 회사의 성장과 일하는 환경을 하나의 사이트에서 살펴볼 수 있도록 구성했습니다.",
     "stack": [
+      "HTML",
+      "CSS",
+      "JavaScript",
       "Figma",
-      "React",
-      "TypeScript",
-      "Zustand",
-      "Sass",
       "GSAP",
       "Open AI",
       "Codex"
     ],
     "image": torridenImage,
+    "link": {
+      "label": "홈페이지 보기",
+      "href": "https://torriden-beta.vercel.app/"
+    },
     "role": "주제 선정부터 콘텐츠 기획, 고객과 예비 지원자의 탐색 흐름 설계, 메인·서브 화면 디자인과 BRAND 화면 전환 시안까지 혼자 맡았습니다.",
     "duties": [
       "프로젝트 작업 과정에서 Codex를 보조 도구로 활용했습니다.",
@@ -411,7 +414,7 @@ export const projectDetails = {
     ],
     "processFlow": "문제 정의 → 방문자 관점 정리 → 화면과 탐색 흐름 설계",
     "processDescription": "브랜드 사이트가 필요한 이유를 정의하고, 이를 제품 탐색과 브랜드 스토리의 화면 구성으로 풀어낸 과정입니다.",
-    "nextSummary": "Figma로 화면을 설계하면서 고객과 지원자에게 무엇을 먼저 보여줄지 정하기 어려웠습니다. 고객은 피부 고민별 루틴에서 제품으로, 지원자는 근무 환경에서 채용 정보로 이어지게 설계했습니다. 구현 후에는 [[두 방문자가 원하는 정보까지 찾는 과정]]을 확인하고, 막히는 지점의 메뉴 이름과 콘텐츠 순서를 개선하겠습니다.",
+    "nextSummary": "고객은 피부 고민별 루틴에서 제품으로, 지원자는 근무 환경에서 채용 정보로 이어지게 설계했습니다. HTML로 페이지 구조를 만들고 CSS로 화면을 구성한 뒤, JavaScript로 피부 고민별 탭과 브랜드 스토리 전환을 구현할 예정입니다. 구현 후에는 [[두 방문자가 원하는 정보까지 찾는 과정]]을 확인하고, 막히는 지점의 메뉴 이름과 콘텐츠 순서를 개선하겠습니다.",
     "lessonLabel": "설계에서 배운 점",
     "breadcrumb": "토리든"
   }
