@@ -345,8 +345,7 @@ export const projectDetails = {
       "JavaScript",
       "Figma",
       "GSAP",
-      "Open AI",
-      "Codex"
+      "Open AI"
     ],
     "image": torridenImage,
     "link": {

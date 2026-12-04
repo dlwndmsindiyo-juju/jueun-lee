@@ -141,6 +141,7 @@ export const projects = {
           summary: projectDetails.torriden.summary,
           stack: projectDetails.torriden.stack,
           image: torridenImage,
+          link: projectDetails.torriden.link,
           detailHref: '/project/torriden',
         },
       ],
