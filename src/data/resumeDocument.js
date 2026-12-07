@@ -49,7 +49,7 @@ export const resumeDocument = {
           title: "㈜비에스에이치알 · 오프라인 세일즈 사원",
           period: "2023.10 ~ 2024.11",
           paragraphs: [
-            "메종 마르지엘라 퍼퓸 매장 고객 응대, 상품 판매 및 매장 관리",
+            "롯데월드몰에 입점한 메종 마르지엘라 퍼퓸에서 고객응대 및 매장관리를 담당한 판매사원",
           ],
         },
         {
@@ -64,6 +64,11 @@ export const resumeDocument = {
       title: "아르바이트",
       entries: [
         {
+          title: "디스커버리",
+          period: "2026.12 ~ 2026.12",
+          paragraphs: ["롯데백화점에 입점한 오프라인 매장 고객 응대 및 판매"],
+        },
+        {
           title: "파리바게트 잠실스타점",
           period: "2026.05 ~ 2026.11",
           paragraphs: ["고객 응대, 판매, 매장 및 재고 관리"],
@@ -71,12 +76,16 @@ export const resumeDocument = {
         {
           title: "노스페이스 화이트라벨",
           period: "2023.04 ~ 2023.10",
-          paragraphs: ["판매, 고객 응대, 재고 및 전산 관리"],
+          paragraphs: [
+            "잠실 롯데백화점에 입점한 매장관리, 판매 및 고객응대, 재고 및 전산 관리를 담당",
+          ],
         },
         {
-          title: "비케이브 LEE 매장",
+          title: "비케이브",
           period: "2022.07 ~ 2023.03",
-          paragraphs: ["고객 응대, 판매, 매장 및 재고 관리"],
+          paragraphs: [
+            "잠실 롯데백화점에 입점했던 브랜드 LEE 매장에서 매장관리, 고객응대, 판매 및 재고관리를 담당",
+          ],
         },
         {
           title: "파리바게트 가평 현리점",
