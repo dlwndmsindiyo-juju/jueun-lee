@@ -97,7 +97,7 @@ export const projects = {
         {
           id: 'balenciaga', title: 'BALENCIAGA',
           roleLabel: '웹 디자인 및 퍼블리싱 · 헤더·서브페이지',
-          cardSummary: '브랜드 분위기를 유지하며 헤더, 여성 상의 목록과 뉴욕 캠페인 화면을 구현했습니다.',
+          cardSummary: '브랜드 분위기를 유지하며 헤더, 여성 상의 목록과 뉴욕 캠페인 화면을 구현',
           subtitle: '01 / 발렌시아가 리뉴얼 프로젝트',
           summary: projectDetails.balenciaga.summary,
           stack: projectDetails.balenciaga.stack,
@@ -107,8 +107,8 @@ export const projects = {
         },
         {
           id: 'apple-tv', title: 'Apple TV',
-          roleLabel: '팀장 · 프론트엔드 메인 개발 90%',
-          cardSummary: '로그인·검색·프로필별 찜 목록과 AI 추천 기능을 구현한 OTT 리뉴얼입니다.',
+          roleLabel: '팀장 · 프론트엔드 메인 개발',
+          cardSummary: '로그인·검색·프로필별 찜 목록과 AI 추천 기능을 구현한 OTT 리뉴얼',
           subtitle: '02 / Apple TV OTT 리뉴얼 프로젝트',
           summary: projectDetails['apple-tv'].summary,
           stack: projectDetails['apple-tv'].stack,
@@ -118,14 +118,13 @@ export const projects = {
         },
         {
           id: 'razer', title: 'Razer',
-          roleLabel: '팀장 · 메인 개발 기여도 100%',
-          cardSummary: '쇼핑·고객지원 챗봇과 3D 제품 미리보기를 구현한 게이밍 기어 쇼핑몰 리뉴얼입니다.',
+          roleLabel: '팀장 · 프론트엔드 단독 개발',
+          cardSummary: '쇼핑·고객지원 챗봇과 3D 제품 미리보기를 구현한 게이밍 기어 쇼핑몰 리뉴얼',
           subtitle: '03 / Razer 게이밍 기어 쇼핑몰 리뉴얼 프로젝트',
           summary: projectDetails.razer.summary,
           stack: projectDetails.razer.stack,
           image: razerImage,
           detailHref: '/project/razer',
-          detailLabel: '프로젝트 자세히 보기',
           link: projectDetails.razer.link,
         },
       ],
@@ -135,8 +134,8 @@ export const projects = {
       items: [
         {
           id: 'torriden', title: 'TORRIDEN',
-          roleLabel: '개인 프로젝트 · UI 설계 및 개발',
-          cardSummary: '브랜드가 가지고 있는 정체성과 스토리를 가지고 UI를 설계하여 제작한 브랜드 홍보 사이트 제작 프로젝트입니다.',
+          roleLabel: '브랜드 사이트 제작 · UI 설계 및 퍼블리싱',
+          cardSummary: '브랜드가 가지고 있는 정체성과 스토리로 UI설계 및 제작한 프로젝트',
           subtitle: '토리든 브랜드 사이트 제작 프로젝트',
           summary: projectDetails.torriden.summary,
           stack: projectDetails.torriden.stack,
