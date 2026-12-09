@@ -279,7 +279,7 @@ export const projectDetails = {
       label: "홈페이지 보기",
       href: "https://razer-renewal-project.vercel.app/",
     },
-    role: "팀장으로 프로젝트를 이끌고 기획과 UI 디자인 일부에 참여했습니다. 메인 개발 기여도는 100%입니다.",
+    role: "팀장으로 프로젝트를 이끌고 기획과 UI 디자인 일부에 참여했고, 프론트엔드 단독 개발 하였습니다.",
     roleHighlight: "고객지원 챗봇을 직접 제안하고 기획, 디자인, 구현했다",
     duties: [
       "프론트엔드 구현 과정에서 OpenAI를 개발 보조 도구로 적극 활용했습니다.",
