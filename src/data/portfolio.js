@@ -21,9 +21,9 @@ import firebaseIcon from '../assets/skills/firebase.svg';
 import zustandIcon from '../assets/skills/zustand.svg';
 import vercelIcon from '../assets/skills/vercel.svg';
 import balenciagaCard from '/images/carousel/balenciaga.jpg';
-import appleTvImage from '/images/carousel/apple-tv.jpg';
+import appleTvImage from '/images/carousel/apple-tv.gif';
 import torridenImage from '/images/carousel/torriden.jpg';
-import razerImage from '/images/carousel/razer.webp';
+import razerImage from '/images/carousel/razer.gif';
 import { projectDetails } from './projectDetails';
 
 export const skills = {
@@ -106,15 +106,15 @@ export const projects = {
           link: projectDetails.balenciaga.link,
         },
         {
-          id: 'apple-tv', title: 'Apple TV',
+          id: 'appleTv', title: 'Apple TV',
           roleLabel: '팀장 · 프론트엔드 메인 개발',
           cardSummary: '로그인·검색·프로필별 찜 목록과 AI 추천 기능을 구현한 OTT 리뉴얼',
           subtitle: '02 / Apple TV OTT 리뉴얼 프로젝트',
-          summary: projectDetails['apple-tv'].summary,
-          stack: projectDetails['apple-tv'].stack,
+          summary: projectDetails.appleTv.summary,
+          stack: projectDetails.appleTv.stack,
           image: appleTvImage,
           detailHref: '/project/apple-tv',
-          link: projectDetails['apple-tv'].link,
+          link: projectDetails.appleTv.link,
         },
         {
           id: 'razer', title: 'Razer',

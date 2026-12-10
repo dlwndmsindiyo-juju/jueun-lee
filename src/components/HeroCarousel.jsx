@@ -6,7 +6,7 @@ import { getRootFontSize, toRem } from '../utils/layout';
 // 이미지는 public/images/carousel/ 에 넣고, href는 이동할 섹션의 id(#...)로 지정하세요.
 const SERVICES = [
   { name: 'BALENCIAGA', href: '#balenciaga', image: '/images/carousel/balenciaga.jpg' },
-  { name: 'Apple TV', href: '#apple-tv', image: '/images/carousel/apple-tv.jpg' },
+  { name: 'Apple TV', href: '#apple-tv', image: projectDetails.appleTv.image },
   { name: 'Razer', href: '#razer', image: projectDetails.razer.image },
   { name: 'TORRIDEN · 개인 프로젝트', href: '#torriden', image: projectDetails.torriden.image },
 ];

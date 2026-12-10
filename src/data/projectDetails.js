@@ -1,7 +1,7 @@
 import balenciagaImage from "/images/carousel/balenciaga.jpg";
-import appleTvImage from "/images/carousel/apple-tv.jpg";
+import appleTvImage from "/images/carousel/apple-tv.gif";
 import torridenImage from "/images/carousel/torriden.jpg";
-import razerImage from "/images/carousel/razer.webp";
+import razerImage from "/images/carousel/razer.gif";
 
 // 프로젝트별 내용은 이 파일에서 관리합니다.
 export const projectDetails = {
@@ -90,7 +90,7 @@ export const projectDetails = {
     lessonLabel: "문제 해결에서 배운 점",
     breadcrumb: "발렌시아가",
   },
-  "apple-tv": {
+  appleTv: {
     title: "Apple TV / OTT 리뉴얼",
     kicker: "TEAM PROJECT 02",
     summary:
