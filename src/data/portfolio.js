@@ -163,7 +163,6 @@ export const footer = {
     { label: 'Project', href: '#project' },
     { label: 'Skills', href: '#skills' },
     { label: 'Education', href: '#education' },
-    { label: 'Resume', href: '#resume' },
   ],
   connectTitle: 'CONNECT',
   connect: [
@@ -172,15 +171,4 @@ export const footer = {
   ],
   bigText: ['Frontend', 'Developer'],
   copyright: '©2026 LeeJuEun. All Rights Reserved.',
-};
-
-// 이력서 PDF가 준비되면 fileUrl에 공개 경로나 파일 주소를 지정합니다.
-// 예: /resume/lee-jueun.pdf (파일은 public/resume/에 보관)
-export const resume = {
-  title: 'Resume',
-  description: '담당한 작업과 사용 기술을 이력서에서 확인할 수 있습니다.',
-  name: '이주은',
-  jobTitle: '프론트엔드 개발자',
-  summary: '2·3차 팀 프로젝트에서 팀장과 프론트엔드 메인 개발을 맡았습니다. 프론트엔드 구조와 컴포넌트를 직접 설계하고, 이를 바탕으로 AI를 활용해 구현했습니다.',
-  fileUrl: null,
 };
