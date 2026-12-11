@@ -1,17 +1,32 @@
-import { useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
-import { projectDetails } from '../data/projectDetails';
-import { getRootFontSize, toRem } from '../utils/layout';
+import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { projectDetails } from "../data/projectDetails";
+import { getRootFontSize, toRem } from "../utils/layout";
 
 // 이미지는 public/images/carousel/ 에 넣고, href는 이동할 섹션의 id(#...)로 지정하세요.
 const SERVICES = [
-  { name: 'BALENCIAGA', href: '#balenciaga', image: '/images/carousel/balenciaga.jpg' },
-  { name: 'Apple TV', href: '#appleTv', image: projectDetails.appleTv.image },
-  { name: 'Razer', href: '#razer', image: projectDetails.razer.image },
-  { name: 'TORRIDEN · 개인 프로젝트', href: '#torriden', image: projectDetails.torriden.image },
+  {
+    name: "BALENCIAGA",
+    href: "#balenciaga",
+    image: "/images/carousel/balenciaga.jpg",
+  },
+  {
+    name: "Apple TV",
+    href: "#appleTv",
+    image: projectDetails["apple-tv"].image,
+  },
+  { name: "Razer", href: "#razer", image: projectDetails.razer.image },
+  {
+    name: "TORRIDEN · 개인 프로젝트",
+    href: "#torriden",
+    image: projectDetails.torriden.image,
+  },
 ];
 const COUNT = SERVICES.length * 3; // 네 프로젝트를 3번 반복해 원형으로 배치
-const CARDS = Array.from({ length: COUNT }, (_, i) => SERVICES[i % SERVICES.length]);
+const CARDS = Array.from(
+  { length: COUNT },
+  (_, i) => SERVICES[i % SERVICES.length],
+);
 
 /**
  * block-hero-homepage 루트 전체를 렌더링합니다.
@@ -27,7 +42,7 @@ export default function HeroCarousel({ children }) {
 
   // 드물게 바뀌는 UI 값만 React state로 관리
   const [pausedUi, setPausedUi] = useState(false);
-  const [status, setStatus] = useState('');
+  const [status, setStatus] = useState("");
 
   useEffect(() => {
     const root = rootRef.current;
@@ -35,8 +50,8 @@ export default function HeroCarousel({ children }) {
     const ring = ringRef.current;
     // 언마운트 시 React가 ref 배열을 비워도 예약된 resize 콜백은 안전하게 처리합니다.
     const cards = [...cardRefs.current];
-    const labels = [...root.querySelectorAll('[data-index]')];
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const labels = [...root.querySelectorAll("[data-index]")];
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 
     const TAU = Math.PI * 2;
     const count = COUNT;
@@ -48,28 +63,58 @@ export default function HeroCarousel({ children }) {
     const DRAG_SENSITIVITY = 0.0035;
 
     const state = { angle: 0 };
-    let speed = AUTO_SPEED, paused = reduced.matches, visible = true;
-    let pointer = null, downX = 0, downY = 0, lastX = 0, lastMove = 0;
-    let startAngle = 0, dragTarget = 0, velocity = 0, moved = false;
-    let holdUntil = 0, active = -1, frontIndex = -1, motionTween = null;
+    let speed = AUTO_SPEED,
+      paused = reduced.matches,
+      visible = true;
+    let pointer = null,
+      downX = 0,
+      downY = 0,
+      lastX = 0,
+      lastMove = 0;
+    let startAngle = 0,
+      dragTarget = 0,
+      velocity = 0,
+      moved = false;
+    let holdUntil = 0,
+      active = -1,
+      frontIndex = -1,
+      motionTween = null;
     let suppressClickUntil = 0;
 
-    const wrap = (value) => (((value + Math.PI) % TAU + TAU) % TAU) - Math.PI;
+    const wrap = (value) => ((((value + Math.PI) % TAU) + TAU) % TAU) - Math.PI;
     // 포인터의 목표 각도까지 짧게 보간합니다. 이벤트마다 새 tween을 만들지 않습니다.
-    const dragTo = gsap.quickTo(state, 'angle', { duration: 0.18, ease: 'power3.out' });
+    const dragTo = gsap.quickTo(state, "angle", {
+      duration: 0.18,
+      ease: "power3.out",
+    });
 
     function resize() {
-      const mobile = matchMedia('(max-width: 48rem)').matches;
+      const mobile = matchMedia("(max-width: 48rem)").matches;
       const rootSize = getRootFontSize();
-      const fov = mobile ? 49 : matchMedia('(max-width: 64rem)').matches ? 40 : 24;
+      const fov = mobile
+        ? 49
+        : matchMedia("(max-width: 64rem)").matches
+          ? 40
+          : 24;
       // 모바일은 무대 높이를 줄여도 이미지 크기는 유지합니다.
-      const visualHeight = mobile ? Math.min(27.5 * rootSize, Math.max(17.5 * rootSize, innerWidth * .76)) : stage.clientHeight;
+      const visualHeight = mobile
+        ? Math.min(
+            27.5 * rootSize,
+            Math.max(17.5 * rootSize, innerWidth * 0.76),
+          )
+        : stage.clientHeight;
       const unit = visualHeight / (2 * 8.6 * Math.tan((fov * Math.PI) / 360));
       const radius = (mobile ? 4 : 4.3) * unit;
-      root.style.setProperty('--perspective', toRem(8.6 * unit));
-      root.style.setProperty('--card-size', toRem(1.6 * unit));
-      root.style.setProperty('--card-width', toRem((mobile ? 1.9 : 2.15) * unit));
-      root.style.setProperty('--drop', toRem(radius * Math.sin((13 * Math.PI) / 180)));
+      root.style.setProperty("--perspective", toRem(8.6 * unit));
+      root.style.setProperty("--card-size", toRem(1.6 * unit));
+      root.style.setProperty(
+        "--card-width",
+        toRem((mobile ? 1.9 : 2.15) * unit),
+      );
+      root.style.setProperty(
+        "--drop",
+        toRem(radius * Math.sin((13 * Math.PI) / 180)),
+      );
       cards.forEach((card, i) => {
         card.style.transform = `rotateY(${i * step}rad) translateZ(${toRem(radius)})`;
       });
@@ -81,18 +126,22 @@ export default function HeroCarousel({ children }) {
       const front = ((Math.round(-angle / step) % count) + count) % count;
       cards.forEach((card, i) => {
         const depth = Math.cos(i * step + angle);
-        card.style.opacity = String(depth >= 0.5 ? 1 : Math.max(0, (depth + 1) / 1.5));
-        card.style.pointerEvents = depth > 0.5 ? 'auto' : 'none';
+        card.style.opacity = String(
+          depth >= 0.5 ? 1 : Math.max(0, (depth + 1) / 1.5),
+        );
+        card.style.pointerEvents = depth > 0.5 ? "auto" : "none";
       });
       // 접근성 속성은 정면 카드가 바뀔 때만 갱신합니다.
       if (front !== frontIndex) {
         frontIndex = front;
         cards.forEach((card, i) => {
           card.tabIndex = i === front ? 0 : -1;
-          card.setAttribute('aria-hidden', String(i !== front));
+          card.setAttribute("aria-hidden", String(i !== front));
         });
         active = front % n;
-        labels.forEach((button, i) => button.setAttribute('aria-pressed', String(i === active)));
+        labels.forEach((button, i) =>
+          button.setAttribute("aria-pressed", String(i === active)),
+        );
       }
     }
 
@@ -104,9 +153,15 @@ export default function HeroCarousel({ children }) {
 
     function glideTo(angle, duration) {
       stopTween();
-      if (reduced.matches) { state.angle = angle; paint(); return; }
+      if (reduced.matches) {
+        state.angle = angle;
+        paint();
+        return;
+      }
       motionTween = gsap.to(state, {
-        angle, duration, ease: 'power3.out',
+        angle,
+        duration,
+        ease: "power3.out",
         onComplete: () => {
           motionTween = null;
           speed = 0;
@@ -144,7 +199,7 @@ export default function HeroCarousel({ children }) {
     /* ---------- 이벤트 핸들러 (cleanup을 위해 모두 이름 부여) ---------- */
     const onLabelClicks = labels.map((button, i) => {
       const fn = () => select(i);
-      button.addEventListener('click', fn);
+      button.addEventListener("click", fn);
       return [button, fn];
     });
 
@@ -157,9 +212,9 @@ export default function HeroCarousel({ children }) {
 
     // 클릭으로 포커스가 남아도 자동 회전은 정상적으로 재개됩니다.
     const onKeyDown = (event) => {
-      if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+      if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
       event.preventDefault();
-      select((active + (event.key === 'ArrowRight' ? 1 : n - 1)) % n);
+      select((active + (event.key === "ArrowRight" ? 1 : n - 1)) % n);
     };
 
     const onPointerDown = (event) => {
@@ -179,20 +234,24 @@ export default function HeroCarousel({ children }) {
       if (event.pointerId !== pointer) return;
       const now = performance.now();
       const dx = event.clientX - lastX;
-      if (!moved && Math.abs(event.clientY - downY) > 8 &&
-        Math.abs(event.clientY - downY) > Math.abs(event.clientX - downX)) {
+      if (
+        !moved &&
+        Math.abs(event.clientY - downY) > 8 &&
+        Math.abs(event.clientY - downY) > Math.abs(event.clientX - downX)
+      ) {
         // 세로 스와이프는 페이지 스크롤로 남겨둡니다.
-        release({ pointerId: pointer, type: 'pointercancel' });
+        release({ pointerId: pointer, type: "pointercancel" });
         return;
       }
       if (!moved && Math.abs(event.clientX - downX) > 6) {
         moved = true;
         stage.setPointerCapture(pointer);
-        stage.classList.add('is-dragging');
+        stage.classList.add("is-dragging");
       }
       if (moved) {
         dragTarget = startAngle + (event.clientX - downX) * DRAG_SENSITIVITY;
-        const sample = (dx * DRAG_SENSITIVITY) / Math.max(0.008, (now - lastMove) / 1000);
+        const sample =
+          (dx * DRAG_SENSITIVITY) / Math.max(0.008, (now - lastMove) / 1000);
         velocity += (Math.max(-3, Math.min(3, sample)) - velocity) * 0.3;
         if (reduced.matches) state.angle = dragTarget;
         else dragTo(dragTarget, state.angle);
@@ -206,13 +265,19 @@ export default function HeroCarousel({ children }) {
       const id = pointer;
       pointer = null;
       if (stage.hasPointerCapture(id)) stage.releasePointerCapture(id);
-      stage.classList.remove('is-dragging');
-      const cancelled = event.type === 'pointercancel' || event.type === 'lostpointercapture';
+      stage.classList.remove("is-dragging");
+      const cancelled =
+        event.type === "pointercancel" || event.type === "lostpointercapture";
       if (performance.now() - lastMove > 100 || cancelled) velocity = 0;
       if (moved) {
         suppressClickUntil = performance.now() + 450;
         // 보간 중인 현재 각도에서 출발하므로 손을 놓아도 튀지 않습니다.
-        glideTo(cancelled ? state.angle : dragTarget + (reduced.matches ? 0 : velocity * 0.22), 0.85);
+        glideTo(
+          cancelled
+            ? state.angle
+            : dragTarget + (reduced.matches ? 0 : velocity * 0.22),
+          0.85,
+        );
       } else stopTween();
       moved = false;
       speed = 0;
@@ -220,7 +285,8 @@ export default function HeroCarousel({ children }) {
     }
 
     const onBlur = () => {
-      if (pointer !== null) release({ pointerId: pointer, type: 'pointercancel' });
+      if (pointer !== null)
+        release({ pointerId: pointer, type: "pointercancel" });
     };
     const onDragStart = (event) => event.preventDefault();
     const onClickCapture = (event) => {
@@ -244,26 +310,28 @@ export default function HeroCarousel({ children }) {
     }
 
     /* ---------- 등록 ---------- */
-    reduced.addEventListener('change', onReducedChange);
-    stage.addEventListener('keydown', onKeyDown);
-    stage.addEventListener('pointerdown', onPointerDown);
-    window.addEventListener('pointermove', onPointerMove);
-    window.addEventListener('pointerup', release);
-    window.addEventListener('pointercancel', release);
-    stage.addEventListener('lostpointercapture', release);
-    window.addEventListener('blur', onBlur);
-    stage.addEventListener('dragstart', onDragStart);
-    stage.addEventListener('click', onClickCapture, true);
+    reduced.addEventListener("change", onReducedChange);
+    stage.addEventListener("keydown", onKeyDown);
+    stage.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("pointermove", onPointerMove);
+    window.addEventListener("pointerup", release);
+    window.addEventListener("pointercancel", release);
+    stage.addEventListener("lostpointercapture", release);
+    window.addEventListener("blur", onBlur);
+    stage.addEventListener("dragstart", onDragStart);
+    stage.addEventListener("click", onClickCapture, true);
 
     const ro = new ResizeObserver(resize);
     ro.observe(stage);
-    const io = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; });
+    const io = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+    });
     io.observe(stage);
 
     resize();
     paint();
     setPausedUi(paused);
-    root.classList.add('is-ready');
+    root.classList.add("is-ready");
     gsap.ticker.add(frame);
 
     /* ---------- cleanup (StrictMode / 언마운트 대응) ---------- */
@@ -273,18 +341,20 @@ export default function HeroCarousel({ children }) {
       io.disconnect();
       stopTween();
       dragTo.tween.kill();
-      reduced.removeEventListener('change', onReducedChange);
-      stage.removeEventListener('keydown', onKeyDown);
-      stage.removeEventListener('pointerdown', onPointerDown);
-      window.removeEventListener('pointermove', onPointerMove);
-      window.removeEventListener('pointerup', release);
-      window.removeEventListener('pointercancel', release);
-      stage.removeEventListener('lostpointercapture', release);
-      window.removeEventListener('blur', onBlur);
-      stage.removeEventListener('dragstart', onDragStart);
-      stage.removeEventListener('click', onClickCapture, true);
-      onLabelClicks.forEach(([button, fn]) => button.removeEventListener('click', fn));
-      root.classList.remove('is-ready');
+      reduced.removeEventListener("change", onReducedChange);
+      stage.removeEventListener("keydown", onKeyDown);
+      stage.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerup", release);
+      window.removeEventListener("pointercancel", release);
+      stage.removeEventListener("lostpointercapture", release);
+      window.removeEventListener("blur", onBlur);
+      stage.removeEventListener("dragstart", onDragStart);
+      stage.removeEventListener("click", onClickCapture, true);
+      onLabelClicks.forEach(([button, fn]) =>
+        button.removeEventListener("click", fn),
+      );
+      root.classList.remove("is-ready");
       apiRef.current = null;
     };
   }, []);
@@ -315,19 +385,25 @@ export default function HeroCarousel({ children }) {
                   <a
                     key={i}
                     ref={(el) => (cardRefs.current[i] = el)}
-                    className={`hero-homepage__card${service.image ? '' : ' hero-homepage__card--pending'}`}
+                    className={`hero-homepage__card${service.image ? "" : " hero-homepage__card--pending"}`}
                     href={service.href}
                     aria-label={service.name}
                     draggable={false}
                     tabIndex={-1}
                   >
-                    <span className="fallback" aria-hidden="true">{service.name}</span>
-                    {service.image && <img
-                      src={service.image}
-                      alt=""
-                      draggable={false}
-                      onError={(e) => { e.currentTarget.style.display = 'none'; }}
-                    />}
+                    <span className="fallback" aria-hidden="true">
+                      {service.name}
+                    </span>
+                    {service.image && (
+                      <img
+                        src={service.image}
+                        alt=""
+                        draggable={false}
+                        onError={(e) => {
+                          e.currentTarget.style.display = "none";
+                        }}
+                      />
+                    )}
                   </a>
                 ))}
               </div>
@@ -336,18 +412,37 @@ export default function HeroCarousel({ children }) {
         </div>
 
         <div className="hero-homepage__controls">
-          <button type="button" aria-label="이전 서비스" onClick={() => apiRef.current?.prev()}>←</button>
-          <button type="button" aria-pressed={pausedUi} aria-label={pausedUi ? '자동 회전 재생' : '자동 회전 정지'} onClick={() => apiRef.current?.togglePause()}>
-            {pausedUi ? '자동 회전 재생' : '다른 작업 보기'}
+          <button
+            type="button"
+            aria-label="이전 서비스"
+            onClick={() => apiRef.current?.prev()}
+          >
+            ←
           </button>
-          <button type="button" aria-label="다음 서비스" onClick={() => apiRef.current?.next()}>→</button>
+          <button
+            type="button"
+            aria-pressed={pausedUi}
+            aria-label={pausedUi ? "자동 회전 재생" : "자동 회전 정지"}
+            onClick={() => apiRef.current?.togglePause()}
+          >
+            {pausedUi ? "자동 회전 재생" : "다른 작업 보기"}
+          </button>
+          <button
+            type="button"
+            aria-label="다음 서비스"
+            onClick={() => apiRef.current?.next()}
+          >
+            →
+          </button>
         </div>
 
         <p className="sr-only" id="hero-help">
           좌우로 드래그하거나 서비스 버튼을 선택하세요. 가운데 이미지를 누르면
           해당 서비스 페이지로 이동합니다.
         </p>
-        <p className="sr-only" role="status">{status}</p>
+        <p className="sr-only" role="status">
+          {status}
+        </p>
       </section>
 
       {children}

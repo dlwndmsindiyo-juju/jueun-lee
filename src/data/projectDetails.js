@@ -90,7 +90,7 @@ export const projectDetails = {
     lessonLabel: "문제 해결에서 배운 점",
     breadcrumb: "발렌시아가",
   },
-  appleTv: {
+  "apple-tv": {
     title: "Apple TV / OTT 리뉴얼",
     kicker: "TEAM PROJECT 02",
     summary:
