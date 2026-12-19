@@ -115,7 +115,7 @@ export const projects = {
           title: "Apple TV",
           roleLabel: "팀장 · 프론트엔드 메인 개발",
           cardSummary:
-            "로그인·검색·프로필별 찜 목록과 AI 추천 기능을 구현한 OTT 리뉴얼",
+            "로그인·검색·프로필별 찜 목록과 AI 어시스트를 활용한 취향 기반 콘텐츠 추천 기능을 구현한 OTT 리뉴얼",
           subtitle: "02 / Apple TV OTT 리뉴얼 프로젝트",
           summary: projectDetails["apple-tv"].summary,
           stack: projectDetails["apple-tv"].stack,
