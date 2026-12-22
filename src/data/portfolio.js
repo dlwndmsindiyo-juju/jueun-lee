@@ -145,7 +145,7 @@ export const projects = {
           title: "ABIB",
           roleLabel: "메인홈 클론 코딩 · 반응형 웹 퍼블리싱",
           cardSummary:
-            "HTML·CSS·Vanilla JavaScript로 메인홈 클론코딩 및 상품 탐색 인터랙션 구현",
+            "HTML·CSS·JavaScript로 메인홈 클론코딩 및 상품 탐색 인터랙션 구현",
           subtitle: "아비브 메인홈 클론코딩",
           summary: projectDetails.abib.summary,
           stack: projectDetails.abib.stack,
