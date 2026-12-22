@@ -90,31 +90,39 @@ export default function HeroCarousel({ children }) {
 
     function resize() {
       const mobile = matchMedia("(max-width: 48rem)").matches;
+      const tablet = matchMedia("(max-width: 64rem)").matches;
       const rootSize = getRootFontSize();
-      const fov = mobile
-        ? 49
-        : matchMedia("(max-width: 64rem)").matches
-          ? 40
-          : 24;
-      // 모바일은 무대 높이를 줄여도 이미지 크기는 유지합니다.
+      const fov = mobile ? 49 : tablet ? 40 : 24;
+      const scale = mobile ? 1.3 : tablet ? 1.2 : 1;
+
       const visualHeight = mobile
         ? Math.min(
             27.5 * rootSize,
             Math.max(17.5 * rootSize, innerWidth * 0.76),
           )
-        : stage.clientHeight;
-      const unit = visualHeight / (2 * 8.6 * Math.tan((fov * Math.PI) / 360));
+        : tablet
+          ? Math.min(
+              45 * rootSize,
+              Math.max(26.25 * rootSize, stage.clientWidth * 0.52),
+            )
+          : stage.clientHeight;
+
+      const unit =
+        (visualHeight / (2 * 8.6 * Math.tan((fov * Math.PI) / 360))) * scale;
       const radius = (mobile ? 4 : 4.3) * unit;
+
       root.style.setProperty("--perspective", toRem(8.6 * unit));
-      root.style.setProperty("--card-size", toRem(1.6 * unit));
+      root.style.setProperty("--card-size", toRem((tablet ? 3.8 : 1.6) * unit));
       root.style.setProperty(
         "--card-width",
         toRem((mobile ? 1.9 : 2.15) * unit),
       );
+      root.style.setProperty("--hero-stage-height", toRem(8.5 * unit));
       root.style.setProperty(
         "--drop",
         toRem(radius * Math.sin((13 * Math.PI) / 180)),
       );
+
       cards.forEach((card, i) => {
         card.style.transform = `rotateY(${i * step}rad) translateZ(${toRem(radius)})`;
       });
