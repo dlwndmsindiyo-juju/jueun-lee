@@ -22,7 +22,6 @@ import zustandIcon from "../assets/skills/zustand.svg";
 import vercelIcon from "../assets/skills/vercel.svg";
 import balenciagaCard from "/images/carousel/balenciaga.jpg";
 import appleTvImage from "/images/carousel/apple-tv.gif";
-import torridenImage from "/images/carousel/torriden.jpg";
 import razerImage from "/images/carousel/razer.gif";
 import { projectDetails } from "./projectDetails";
 
@@ -141,19 +140,6 @@ export const projects = {
     {
       label: "02 / PERSONAL PROJECT",
       items: [
-        {
-          id: "torriden",
-          title: "TORRIDEN",
-          roleLabel: "브랜드 사이트 제작 · UI 설계 및 퍼블리싱",
-          cardSummary:
-            "브랜드가 가지고 있는 정체성과 스토리로 UI설계 및 제작한 프로젝트",
-          subtitle: "토리든 브랜드 사이트 제작 프로젝트",
-          summary: projectDetails.torriden.summary,
-          stack: projectDetails.torriden.stack,
-          image: torridenImage,
-          link: projectDetails.torriden.link,
-          detailHref: "/project/torriden",
-        },
         {
           id: "abib",
           title: "ABIB",
