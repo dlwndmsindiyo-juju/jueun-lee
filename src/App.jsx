@@ -10,8 +10,6 @@ import "./App.css";
 import "./index.css";
 import Header from "./components/Header";
 import HeroSection from "./components/HeroSection";
-import Skills from "./components/Skills";
-import Education from "./components/Education";
 import Project from "./components/Project";
 import Connect from "./components/Connect";
 import ToTop from "./components/ToTop";
@@ -30,8 +28,6 @@ function Home() {
       <main>
         <HeroSection />
         <Project />
-        <Skills />
-        <Education />
         <Connect />
         <ToTop />
       </main>

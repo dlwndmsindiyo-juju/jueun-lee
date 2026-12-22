@@ -3,10 +3,8 @@ import { Link, useLocation } from "react-router-dom";
 import { getHeaderHeight, getRootFontSize } from "../utils/layout";
 
 const MENUS = [
-  ["home", "Home"],
+  ["profile", "About"],
   ["project", "Project"],
-  ["skills", "Skills"],
-  ["education", "Education"],
   ["connect", "Connect"],
 ];
 
@@ -14,10 +12,9 @@ export default function Header() {
   const { pathname } = useLocation();
   const isHome = pathname === "/";
   const [open, setOpen] = useState(false);
-  // 상세 페이지에서는 Project 메뉴를 활성화
-  const [activeId, setActiveId] = useState(isHome ? "home" : "project");
 
-  // 홈에서만: 각 섹션이 화면에 보이면 해당 메뉴에 is-active 표시
+  const [activeId, setActiveId] = useState(isHome ? "profile" : "project");
+
   useEffect(() => {
     if (!isHome) return;
     const sections = MENUS.map(([id]) => document.getElementById(id)).filter(
@@ -28,7 +25,7 @@ export default function Header() {
     const update = () => {
       frame = 0;
       const line = getHeaderHeight() + 3.125 * getRootFontSize();
-      let current = "home";
+      let current = "profile";
       sections.forEach((section) => {
         if (section.getBoundingClientRect().top <= line) current = section.id;
       });
@@ -68,7 +65,7 @@ export default function Header() {
             {MENUS.map(([id, label]) => (
               <li key={id}>
                 <Link
-                  to={id === "home" ? "/" : `/#${id}`}
+                  to={`/#${id}`}
                   className={
                     (isHome ? activeId : "project") === id
                       ? "is-active"

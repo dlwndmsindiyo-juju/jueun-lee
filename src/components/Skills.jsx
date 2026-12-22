@@ -1,30 +1,48 @@
-import SectionHead from './SectionHead';
-import { delay } from '../hooks/reveal';
-import { skills } from '../data/portfolio';
+import { useState } from "react";
+import { skills } from "../data/portfolio";
+
+function SkillSet({ hidden = false }) {
+  return (
+    <div className="profile-skills__set" aria-hidden={hidden || undefined}>
+      {skills.groups.map((group) => (
+        <div className="profile-skills__group" key={group.label}>
+          <h4>{group.label}</h4>
+          <ul className="profile-skills__icons">
+            {group.items.map((item) => (
+              <li key={item.name}>
+                {item.icon && <img src={item.icon} alt="" />}
+                <span>{item.name}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  );
+}
 
 export default function Skills() {
-  return (
-    <section className="section skills" id="skills" aria-labelledby="skills-title">
-      <SectionHead id="skills-title" title="Skills" description={skills.description} />
+  const [paused, setPaused] = useState(false);
 
-      <div className="skills-card" data-reveal style={delay(0.2)}>
-        {skills.groups.map((group) => (
-          <div className="skills-group" key={group.label}>
-            <h3 className="skills-group__title">{group.label}</h3>
-            <ul className="skill-list">
-              {group.items.map((it, i) => (
-                <li
-                  key={it.name}
-                  className={`skill${it.strong ? ' is-strong' : ''}`}
-                  style={delay(0.25 + i * 0.05)}
-                >
-                  <img src={it.icon} alt="" />
-                  {it.name}
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
+  return (
+    <section className="profile-skills" id="skills" aria-labelledby="profile-skills-title" data-reveal>
+      <div className="profile-skills__head">
+        <h3 id="profile-skills-title">SKILLS & TOOLS</h3>
+        <button
+          type="button"
+          className="profile-skills__pause"
+          onClick={() => setPaused((prev) => !prev)}
+          aria-pressed={paused}
+          aria-label={paused ? "기술 아이콘 자동 이동 재생" : "기술 아이콘 자동 이동 정지"}
+        >
+          {paused ? "재생" : "일시정지"}
+        </button>
+      </div>
+      <div className={`profile-skills__marquee${paused ? " is-paused" : ""}`}>
+        <div className="profile-skills__track">
+          <SkillSet />
+          <SkillSet hidden />
+        </div>
       </div>
     </section>
   );

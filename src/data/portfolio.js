@@ -78,20 +78,10 @@ export const education = {
   location: "서울",
   period: "2026.06.30 ~ 2026.12.15",
   achievementsTitle: "주요 활동 및 성과",
-  highlightPhrases: [
-    "팀장과 프론트엔드 메인 개발",
-    "직접 설계하고, AI를 구현 보조 도구로 활용",
-  ],
   achievements: [
-    "2·3차 팀 프로젝트에서 팀장과 프론트엔드 메인 개발 담당",
-    "프론트엔드 구조와 컴포넌트를 직접 설계하고, AI를 구현 보조 도구로 활용",
-    "HTML · CSS · JavaScript · React · TypeScript로 웹 화면 구현",
-    "Figma와 OpenAI를 활용한 UI 디자인과 서비스 기획",
-    "사용성 테스트 결과를 바탕으로 메뉴 구조와 카테고리 개선",
-    "팀 프로젝트 기획서 작성, 방향 정리와 팀원 피드백 반영",
-    "Git·GitHub로 코드 공유와 변경 이력 관리",
-    "Vercel·GitHub Pages로 배포하고 경로·화면 표시 문제 수정",
-    "README에 주요 기능과 실행 방법 정리",
+    "2·3차 팀 프로젝트에서 팀장 및 프론트엔드 메인 개발 담당",
+    "반응형 UI 구현, API 연동 및 사용자 흐름 개선",
+    "GitHub 협업, 배포 환경 점검 및 README 문서화",
   ],
 };
 // 카드 데이터. 상세 페이지는 같은 id의 projectDetails 데이터를 사용합니다.
@@ -181,10 +171,9 @@ export const connect = {
 export const footer = {
   menuTitle: "MENU",
   menu: [
-    { label: "Home", href: "#home" },
+    { label: "About", href: "#profile" },
     { label: "Project", href: "#project" },
-    { label: "Skills", href: "#skills" },
-    { label: "Education", href: "#education" },
+    { label: "Connect", href: "#connect" },
   ],
   connectTitle: "CONNECT",
   connect: [
