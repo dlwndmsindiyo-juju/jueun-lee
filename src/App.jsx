@@ -1,5 +1,11 @@
 import { useEffect } from "react";
-import { Routes, Route, useLocation, useParams, Navigate } from "react-router-dom";
+import {
+  Routes,
+  Route,
+  useLocation,
+  useParams,
+  Navigate,
+} from "react-router-dom";
 import "./App.css";
 import "./index.css";
 import Header from "./components/Header";
@@ -24,8 +30,8 @@ function Home() {
       <main>
         <HeroSection />
         <Skills />
-        <Education />
         <Project />
+        <Education />
         <Connect />
         <ToTop />
       </main>
@@ -46,7 +52,10 @@ function ScrollToTop() {
   useEffect(() => {
     if (hash) {
       const id = decodeURIComponent(hash.slice(1));
-      const t = setTimeout(() => document.getElementById(id)?.scrollIntoView(), 0);
+      const t = setTimeout(
+        () => document.getElementById(id)?.scrollIntoView(),
+        0,
+      );
       return () => clearTimeout(t);
     }
     window.scrollTo(0, 0);
