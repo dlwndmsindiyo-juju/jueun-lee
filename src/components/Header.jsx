@@ -4,8 +4,8 @@ import { getHeaderHeight, getRootFontSize } from "../utils/layout";
 
 const MENUS = [
   ["home", "Home"],
-  ["skills", "Skills"],
   ["project", "Project"],
+  ["skills", "Skills"],
   ["education", "Education"],
   ["connect", "Connect"],
 ];

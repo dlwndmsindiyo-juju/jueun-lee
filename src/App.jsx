@@ -29,8 +29,8 @@ function Home() {
       <Header />
       <main>
         <HeroSection />
-        <Skills />
         <Project />
+        <Skills />
         <Education />
         <Connect />
         <ToTop />
