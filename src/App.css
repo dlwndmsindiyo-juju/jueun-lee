@@ -683,9 +683,10 @@ html {
 
 /* Skills */
 .skills-card {
-  max-width: 62.5rem;
+  width: 100%;
+  max-width: none;
   margin: 0 auto;
-  padding: 1em;
+  padding: 0;
   background: none;
 }
 
@@ -766,9 +767,10 @@ html {
 
 /* Education */
 .edu-card {
-  max-width: 68.75rem;
+  width: 100%;
+  max-width: none;
   margin: 0 auto;
-  padding: 3rem;
+  padding: 0;
 }
 
 .edu-card__org {

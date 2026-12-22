@@ -1,4 +1,4 @@
-/* 읽기 영역의 위계와 간격. 히어로·프로필·헤더 스타일은 변경하지 않습니다. */
+/* 공통 */
 .section,
 .section.project.project--cards,
 .section.connect {
@@ -16,7 +16,10 @@
   font-size: 2.5rem;
   font-weight: 700;
   line-height: 1.25;
-  letter-spacing: -.025em;
+  letter-spacing: -0.025em;
+}
+
+.section-head__title {
   margin-bottom: 1rem;
 }
 
@@ -36,16 +39,24 @@
 .edu-card,
 .connect__inner {
   width: 100%;
-  max-width: 52rem;
   margin-inline: auto;
   padding: 0;
+}
+
+.skills-card,
+.edu-card {
+  max-width: none;
+}
+
+.connect__inner {
+  max-width: 52rem;
 }
 
 .skills-group {
   margin: 0;
 }
 
-.skills-group+.skills-group {
+.skills-group + .skills-group {
   margin-top: 2rem;
 }
 
@@ -56,13 +67,13 @@
 }
 
 .skill-list {
-  gap: .75rem;
+  gap: 0.75rem;
 }
 
 .skill {
-  font-size: .875rem;
+  font-size: 0.875rem;
   font-weight: 400;
-  padding: .5rem .75rem;
+  padding: 0.5rem 0.75rem;
   border-color: #e3e5e9;
 }
 
@@ -72,7 +83,7 @@
 }
 
 .edu-card__org {
-  gap: .75rem;
+  gap: 0.75rem;
 }
 
 .edu-card__org strong {
@@ -81,7 +92,7 @@
 }
 
 .edu-card__course {
-  margin-top: .75rem;
+  margin-top: 0.75rem;
   font-size: 1.125rem;
   line-height: 1.6;
   word-break: keep-all;
@@ -89,7 +100,7 @@
 
 .edu-card__meta {
   margin-bottom: 2rem;
-  font-size: .875rem;
+  font-size: 0.875rem;
   color: #656a73;
 }
 
@@ -107,7 +118,7 @@
 
 .education .edu-card__list li {
   line-height: 1.8;
-  margin-bottom: .75rem;
+  margin-bottom: 0.75rem;
   word-break: keep-all;
   overflow-wrap: anywhere;
   text-wrap: pretty;
@@ -117,20 +128,20 @@
   font-size: inherit;
   font-weight: 600;
   line-height: inherit;
-  padding: .125rem .25rem;
+  padding: 0.125rem 0.25rem;
 }
 
-/* 카드의 같은 정보끼리 행을 맞추되, 고정 높이로 빈 공간을 만들지 않습니다. */
+/* Project */
 .project-grid {
   gap: 2.5rem 2rem;
 }
 
-.section.project.project--cards .project-group+.project-group {
+.section.project.project--cards .project-group + .project-group {
   margin-top: 3rem;
 }
 
 .section.project.project--cards .project-group__title {
-  font-size: .875rem;
+  font-size: 0.875rem;
   line-height: 1.5;
   font-weight: 600;
   margin-bottom: 1.5rem;
@@ -145,7 +156,7 @@
   line-height: 1.35;
   font-weight: 700;
   min-height: 0;
-  letter-spacing: -.025em;
+  letter-spacing: -0.025em;
 }
 
 .pcard__art {
@@ -153,15 +164,15 @@
 }
 
 .pcard__k {
-  margin-top: .75rem;
-  font-size: .875rem;
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
   line-height: 1.6;
   font-weight: 500;
   color: #656a73;
 }
 
 .pcard__sum {
-  margin-top: .5rem;
+  margin-top: 0.5rem;
   font-size: 1.125rem;
   line-height: 1.8;
   font-weight: 400;
@@ -171,11 +182,11 @@
 }
 
 .pcard__stack {
-  margin-top: .75rem;
+  margin-top: 0.75rem;
 }
 
 .pcard__note {
-  font-size: .875rem;
+  font-size: 0.875rem;
   line-height: 1.7;
   color: #656a73;
 }
@@ -183,21 +194,21 @@
 .pcard__foot {
   justify-content: flex-start;
   align-items: center;
-  gap: .5rem 1.25rem;
+  gap: 0.5rem 1.25rem;
   margin-top: 1rem;
 }
 
 .pcard__cta {
   margin-left: 0;
   min-height: 2.5rem;
-  padding: .625rem .875rem;
-  font-size: .875rem;
+  padding: 0.625rem 0.875rem;
+  font-size: 0.875rem;
   line-height: 1.5;
 }
 
 .pcard__soon {
   margin-left: 0;
-  font-size: .875rem;
+  font-size: 0.875rem;
   color: #656a73;
 }
 
@@ -207,7 +218,7 @@
 }
 
 .pcard__ghost small {
-  font-size: .875rem;
+  font-size: 0.875rem;
 }
 
 .connect__title {
@@ -220,9 +231,9 @@
   line-height: 1.7;
 }
 
-/* 이미지용 너비와 긴 설명을 읽는 너비를 분리합니다. */
+/* 상세 */
 .case-study__inner,
-.case-study>.detail-nav {
+.case-study > .detail-nav {
   width: min(calc(100% - 6rem), calc(var(--inner-width) - 6rem));
 }
 
@@ -233,7 +244,7 @@
 }
 
 .case-study__kicker {
-  font-size: .875rem;
+  font-size: 0.875rem;
   font-weight: 600;
   margin-bottom: 1rem;
 }
@@ -248,7 +259,7 @@
 }
 
 .case-study__stack {
-  font-size: .875rem;
+  font-size: 0.875rem;
   line-height: 1.7;
   margin-bottom: 1.5rem;
   color: #656a73;
@@ -264,6 +275,11 @@
 
 .case-study__role {
   margin-top: 3rem;
+}
+
+.case-study__role,
+.case-study__process-intro,
+.case-study__case {
   padding-block: 3rem;
 }
 
@@ -273,7 +289,7 @@
   font-size: 2.5rem;
   line-height: 1.25;
   margin-bottom: 1.5rem;
-  letter-spacing: -.025em;
+  letter-spacing: -0.025em;
 }
 
 .case-study__role h3 {
@@ -292,16 +308,8 @@
   text-wrap: pretty;
 }
 
-.case-study__process-intro {
-  padding-block: 3rem;
-}
-
-.case-study__process-intro p+p {
-  margin-top: .75rem;
-}
-
-.case-study__case {
-  padding-block: 3rem;
+.case-study__process-intro p + p {
+  margin-top: 0.75rem;
 }
 
 .case-study__case h3 {
@@ -339,7 +347,7 @@
 .case-study__lesson h4 {
   font-size: 1.125rem;
   line-height: 1.5;
-  margin-bottom: .75rem;
+  margin-bottom: 0.75rem;
 }
 
 .case-study__next {
@@ -348,11 +356,10 @@
 
 .case-study__next a {
   margin-top: 1rem;
-  font-size: .875rem;
+  font-size: 0.875rem;
 }
 
 @media (max-width: 64rem) {
-
   .section,
   .section.project.project--cards,
   .section.connect {
@@ -360,13 +367,12 @@
   }
 
   .case-study__inner,
-  .case-study>.detail-nav {
+  .case-study > .detail-nav {
     width: calc(100% - 3rem);
   }
 }
 
 @media (max-width: 48rem) {
-
   .section,
   .section.project.project--cards,
   .section.connect {
@@ -404,7 +410,7 @@
 
   .edu-card__meta {
     flex-wrap: wrap;
-    gap: .5rem 1rem;
+    gap: 0.5rem 1rem;
   }
 
   .education .edu-card__list {
@@ -418,14 +424,13 @@
 
   .pcard__title {
     font-size: 1.25rem;
-    min-height: 0;
   }
 
   .pcard__sum {
     font-size: 1rem;
   }
 
-  .section.project.project--cards .project-group+.project-group {
+  .section.project.project--cards .project-group + .project-group {
     margin-top: 2.5rem;
   }
 
@@ -454,15 +459,14 @@
 
   .case-study__step {
     grid-template-columns: minmax(0, 1fr);
-    gap: .5rem;
+    gap: 0.5rem;
   }
 
   .case-study__step-term {
-    font-size: .875rem;
+    font-size: 0.875rem;
   }
 
   .case-study__lesson h4 {
     font-size: 1rem;
   }
-
 }
