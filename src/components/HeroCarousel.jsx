@@ -109,14 +109,14 @@ export default function HeroCarousel({ children }) {
 
       const unit =
         (visualHeight / (2 * 8.6 * Math.tan((fov * Math.PI) / 360))) * scale;
-      const radius = (mobile ? 4 : 4.3) * unit;
+      const cardHeight = (tablet ? 3.8 : 1.6) * unit;
+      const cardWidth = (tablet ? 4 : 2.15) * unit;
+      const widthScale = tablet ? 4 / (mobile ? 1.9 : 2.15) : 1;
+      const radius = (mobile ? 4 : 4.3) * unit * widthScale;
 
-      root.style.setProperty("--perspective", toRem(8.6 * unit));
-      root.style.setProperty("--card-size", toRem((tablet ? 3.8 : 1.6) * unit));
-      root.style.setProperty(
-        "--card-width",
-        toRem((mobile ? 1.9 : 2.15) * unit),
-      );
+      root.style.setProperty("--perspective", toRem(8.6 * unit * widthScale));
+      root.style.setProperty("--card-size", toRem(cardHeight));
+      root.style.setProperty("--card-width", toRem(cardWidth));
       root.style.setProperty("--hero-stage-height", toRem(8.5 * unit));
       root.style.setProperty(
         "--drop",
