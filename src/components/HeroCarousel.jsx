@@ -17,7 +17,7 @@ const SERVICES = [
   },
   { name: "Razer", href: "#razer", image: projectDetails.razer.image },
   {
-    name: "ABIB · 개인 프로젝트",
+    name: "Abib · 개인 프로젝트",
     href: "#abib",
     image: projectDetails.abib.image,
   },
