@@ -1155,9 +1155,9 @@ html {
   margin: 5rem 0 2.5rem;
   text-align: center;
   font:
-    700 clamp(3rem, 11vw, 11rem)/1.1 Georgia,
+    700 clamp(1.875rem, 8.5vw, 8.5rem)/1.1 Georgia,
     serif;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.025em;
 }
 
 .site-footer__big span {

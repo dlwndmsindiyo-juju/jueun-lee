@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { getHeaderHeight, getRootFontSize } from "../utils/layout";
 
 const MENUS = [
+  ["home", "Home"],
   ["profile", "About"],
   ["project", "Project"],
   ["connect", "Connect"],
@@ -13,7 +14,7 @@ export default function Header() {
   const isHome = pathname === "/";
   const [open, setOpen] = useState(false);
 
-  const [activeId, setActiveId] = useState(isHome ? "profile" : "project");
+  const [activeId, setActiveId] = useState(isHome ? "home" : "project");
 
   useEffect(() => {
     if (!isHome) return;
@@ -25,7 +26,7 @@ export default function Header() {
     const update = () => {
       frame = 0;
       const line = getHeaderHeight() + 3.125 * getRootFontSize();
-      let current = "profile";
+      let current = "home";
       sections.forEach((section) => {
         if (section.getBoundingClientRect().top <= line) current = section.id;
       });
@@ -65,7 +66,7 @@ export default function Header() {
             {MENUS.map(([id, label]) => (
               <li key={id}>
                 <Link
-                  to={`/#${id}`}
+                  to={id === "home" ? "/" : `/#${id}`}
                   className={
                     (isHome ? activeId : "project") === id
                       ? "is-active"

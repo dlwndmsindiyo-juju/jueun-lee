@@ -171,6 +171,7 @@ export const connect = {
 export const footer = {
   menuTitle: "MENU",
   menu: [
+    { label: "Home", href: "#home" },
     { label: "About", href: "#profile" },
     { label: "Project", href: "#project" },
     { label: "Connect", href: "#connect" },
@@ -184,6 +185,6 @@ export const footer = {
       external: true,
     },
   ],
-  bigText: ["Publisher", "Frontend"],
+  bigText: ["Web Publisher", "& Frontend"],
   copyright: "©2026 LeeJuEun. All Rights Reserved.",
 };
