@@ -21,6 +21,11 @@ const SERVICES = [
     href: "#torriden",
     image: projectDetails.torriden.image,
   },
+  {
+    name: "ABIB · 개인 프로젝트",
+    href: "#abib",
+    image: projectDetails.abib.image,
+  },
 ];
 const COUNT = SERVICES.length * 3; // 네 프로젝트를 3번 반복해 원형으로 배치
 const CARDS = Array.from(
