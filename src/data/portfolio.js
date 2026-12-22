@@ -190,6 +190,6 @@ export const footer = {
       external: true,
     },
   ],
-  bigText: ["Web Publisher", "Frontend Developer"],
+  bigText: ["Publisher", "Frontend"],
   copyright: "©2026 LeeJuEun. All Rights Reserved.",
 };
