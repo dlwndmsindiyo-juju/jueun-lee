@@ -371,9 +371,9 @@ export default function HeroCarousel({ children }) {
     <div className="block-wrapper block-hero-homepage" id="home" ref={rootRef}>
       <section className="hero-homepage" aria-labelledby="hero-title">
         <h1 className="hero-homepage__title" id="hero-title">
+          <span>Web Publisher</span>
           <span>Frontend Developer</span>
-          <span>Lee Ju Eun</span>
-          <span>Portfolio</span>
+          <span>Lee Ju Eun Portfolio</span>
         </h1>
 
         <div

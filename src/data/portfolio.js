@@ -3,7 +3,6 @@ import cssIcon from "../assets/skills/css.svg";
 import jsIcon from "../assets/skills/javascript.svg";
 import tsIcon from "../assets/skills/typescript.svg";
 import reactIcon from "../assets/skills/react.svg";
-import nextIcon from "../assets/skills/nextjs.svg";
 import nodeIcon from "../assets/skills/node-js.svg";
 import sassIcon from "../assets/skills/sass.svg";
 import twIcon from "../assets/skills/tailwindcss.svg";
@@ -15,6 +14,7 @@ import ghIcon from "../assets/skills/github.svg";
 import gsapIcon from "../assets/skills/gsap.svg";
 import swiperIcon from "../assets/skills/swiper.svg";
 import openaiIcon from "../assets/skills/openAi.svg";
+import claudeIcon from "../assets/skills/claudeIcon.svg";
 import notionIcon from "../assets/skills/notion.svg";
 import slackIcon from "../assets/skills/slack.svg";
 import firebaseIcon from "../assets/skills/firebase.svg";
@@ -27,38 +27,43 @@ import { projectDetails } from "./projectDetails";
 
 export const skills = {
   title: "Skills",
-  description: "프로젝트에서 사용한 기술과 작업 도구입니다.",
+  description: "프로젝트 활용 기술과 개발·협업 도구입니다.",
   groups: [
     {
-      label: "Language / Framework / Library",
+      label: "PROJECT SKILLS",
       items: [
         { name: "HTML", icon: htmlIcon, strong: true },
         { name: "CSS", icon: cssIcon, strong: true },
         { name: "JavaScript", icon: jsIcon, strong: true },
-        { name: "TypeScript", icon: tsIcon },
-        { name: "React.js", icon: reactIcon, strong: true },
-        { name: "Next.js", icon: nextIcon },
-        { name: "Node.js", icon: nodeIcon },
-        { name: "Scss", icon: sassIcon, strong: true },
-        { name: "Tailwind css", icon: twIcon, strong: true },
-        { name: "Git", icon: gitIcon },
-        { name: "Firebase", icon: firebaseIcon },
-        { name: "Zustand", icon: zustandIcon },
+        { name: "React", icon: reactIcon, strong: true },
+        { name: "TypeScript", icon: tsIcon, strong: true },
+        { name: "Sass", icon: sassIcon, strong: true },
+        { name: "Zustand", icon: zustandIcon, strong: true },
+        { name: "Firebase", icon: firebaseIcon, strong: true },
+        { name: "Swiper", icon: swiperIcon, strong: true },
+        { name: "GSAP", icon: gsapIcon, strong: true },
       ],
     },
     {
-      label: "Tools / Analytics / Plugins",
+      label: "TOOLS",
       items: [
-        { name: "Figma", icon: figmaIcon },
-        { name: "Photoshop", icon: psIcon },
-        { name: "Illustrator", icon: aiIcon },
+        { name: "Git", icon: gitIcon },
         { name: "GitHub", icon: ghIcon },
         { name: "Vercel", icon: vercelIcon },
-        { name: "GSAP", icon: gsapIcon },
-        { name: "Swiper", icon: swiperIcon },
-        { name: "OpenAI", icon: openaiIcon, strong: true },
-        { name: "Notion", icon: notionIcon, strong: true },
-        { name: "Slack", icon: slackIcon, strong: true },
+        { name: "Figma", icon: figmaIcon },
+        { name: "Codex / OpenAI", icon: openaiIcon },
+        { name: "Claude", icon: claudeIcon },
+        { name: "Notion", icon: notionIcon },
+        { name: "Slack", icon: slackIcon },
+      ],
+    },
+    {
+      label: "LEARNING",
+      items: [
+        { name: "Node.js", icon: nodeIcon },
+        { name: "Tailwind CSS", icon: twIcon },
+        { name: "Photoshop", icon: psIcon },
+        { name: "Illustrator", icon: aiIcon },
       ],
     },
   ],
@@ -101,7 +106,7 @@ export const projects = {
           title: "BALENCIAGA",
           roleLabel: "웹 디자인 및 퍼블리싱 · 헤더·서브페이지",
           cardSummary:
-            "브랜드 분위기를 유지하며 헤더, 여성 상의 목록과 뉴욕 캠페인 화면을 구현",
+            "반응형 헤더·상품 목록·캠페인 화면 구현 및 메뉴 탐색 구조 개선",
           subtitle: "01 / 발렌시아가 리뉴얼 프로젝트",
           summary: projectDetails.balenciaga.summary,
           stack: projectDetails.balenciaga.stack,
@@ -114,7 +119,7 @@ export const projects = {
           title: "Apple TV",
           roleLabel: "팀장 · 프론트엔드 메인 개발",
           cardSummary:
-            "로그인·검색·프로필별 찜 목록과 AI 어시스트를 활용한 취향 기반 콘텐츠 추천 기능을 구현한 OTT 리뉴얼",
+            "로그인·검색·프로필별 찜 목록과 AI 어시스트를 활용한 추천 콘텐츠를 구현한 OTT 리뉴얼",
           subtitle: "02 / Apple TV OTT 리뉴얼 프로젝트",
           summary: projectDetails["apple-tv"].summary,
           stack: projectDetails["apple-tv"].stack,
@@ -127,7 +132,7 @@ export const projects = {
           title: "Razer",
           roleLabel: "팀장 · 프론트엔드 단독 개발",
           cardSummary:
-            "쇼핑·고객지원 챗봇과 3D 제품 미리보기를 구현한 게이밍 기어 쇼핑몰 리뉴얼",
+            "3D 키보드 커스터마이징, 고객지원 챗봇 및 테스트 주문 흐름을 구현한 쇼핑몰 리뉴얼",
           subtitle: "03 / Razer 게이밍 기어 쇼핑몰 리뉴얼 프로젝트",
           summary: projectDetails.razer.summary,
           stack: projectDetails.razer.stack,
@@ -145,7 +150,7 @@ export const projects = {
           title: "Abib",
           roleLabel: "메인홈 클론 코딩 · 반응형 웹 퍼블리싱",
           cardSummary:
-            "HTML·CSS·JavaScript로 메인홈 클론코딩 및 상품 탐색 인터랙션 구현",
+            "HTML·CSS·JavaScript 기반 반응형 메인홈 클론코딩 및 상품 필터링·슬라이드 구현",
           subtitle: "아비브 메인홈 클론코딩",
           summary: projectDetails.abib.summary,
           stack: projectDetails.abib.stack,
