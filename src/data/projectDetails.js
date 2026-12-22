@@ -448,10 +448,10 @@ export const projectDetails = {
     breadcrumb: "Razer",
   },
   abib: {
-    title: "ABIB / 메인홈 클론코딩",
+    title: "Abib / 메인홈 클론코딩",
     kicker: "PERSONAL PROJECT 02",
     summary:
-      "HTML, CSS, Vanilla JavaScript를 활용해 아비브 공식몰의 메인홈을 구현한 반응형 웹 퍼블리싱 개인 프로젝트입니다.",
+      "HTML, CSS, JavaScript를 활용해 아비브 공식몰의 메인홈을 구현한 반응형 웹 퍼블리싱 개인 프로젝트입니다.",
     stack: ["HTML", "CSS", "JavaScript", "Swiper", "Figma"],
     image: "/images/carousel/abib.jpg",
     link: {

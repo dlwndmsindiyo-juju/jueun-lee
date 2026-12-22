@@ -142,7 +142,7 @@ export const projects = {
       items: [
         {
           id: "abib",
-          title: "ABIB",
+          title: "Abib",
           roleLabel: "메인홈 클론 코딩 · 반응형 웹 퍼블리싱",
           cardSummary:
             "HTML·CSS·JavaScript로 메인홈 클론코딩 및 상품 탐색 인터랙션 구현",
