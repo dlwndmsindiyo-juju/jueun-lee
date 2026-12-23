@@ -970,18 +970,19 @@ html {
 
 .connect__inner {
   max-width: 56.25rem;
-  height: 40rem;
+  height: 35rem;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  align-items: flex-start;
+  align-items: center;
 }
 
 .connect__title {
   margin: 0 0 2rem;
   font-size: clamp(2rem, 3vw, 2.75rem);
   font-weight: 700;
+  color: var(--main-color);
 }
 
 .connect__list {
