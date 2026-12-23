@@ -14,15 +14,15 @@ export default function Education() {
           이젠아카데미 DX교육센터 <span>{education.badge}</span>
         </p>
         <p>{education.course}</p>
-        <p className="profile-education__meta">
-          {education.period} · {education.location}
-        </p>
+        <p className="profile-education__meta">{education.period}</p>
+
         <div className="profile-education__school">
           <p className="profile-education__org">
             {education.school.name} <span>{education.school.status}</span>
           </p>
-          <p>{education.school.major}</p>
-          <p className="profile-education__meta">{education.school.period}</p>
+          <p>
+            {education.school.major} · {education.school.period}
+          </p>
         </div>
       </div>
       <div>

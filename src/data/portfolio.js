@@ -87,8 +87,11 @@ export const education = {
   achievementsTitle: "주요 활동 및 성과",
   achievements: [
     "2·3차 팀 프로젝트에서 팀장 및 프론트엔드 메인 개발 담당",
-    "반응형 UI 구현, API 연동 및 사용자 흐름 개선",
-    "GitHub 협업, 배포 환경 점검 및 README 문서화",
+    "Figma 기반 UI 설계 및 반응형 웹 퍼블리싱",
+    "React 기반 공통 컴포넌트 구성 및 REST API 연동",
+    "Zustand 상태 관리 및 Firebase 인증·데이터 연동",
+    "Codex·Claude를 활용한 개발 및 코드 리뷰, 오류 개선",
+    "GitHub 협업, Vercel 배포 및 README 문서화",
   ],
 };
 // 자격증
