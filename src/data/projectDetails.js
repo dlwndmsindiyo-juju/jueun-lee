@@ -89,6 +89,28 @@ export const projectDetails = {
           "DOM 구성과 애니메이션 실행을 분리해 원인을 좁히는 방법을 배웠습니다.",
       },
     ],
+    relatedCode: [
+      {
+        feature: "공통 스타일 및 반응형 레이아웃",
+        paths: ["css/common.css", "css/main.css"],
+      },
+      {
+        feature: "반응형 헤더 및 서브메뉴",
+        paths: ["css/header-style.css", "js/header.js"],
+      },
+      {
+        feature: "메인 슬라이드 및 SNS 배너",
+        paths: ["js/index.js", "css/sns.style.css", "js/sns.js"],
+      },
+      {
+        feature: "여성 상의 필터링 및 정렬",
+        paths: ["css/shop-w.css", "js/shop-women.js"],
+      },
+      {
+        feature: "뉴욕 캠페인 및 스크롤 인터랙션",
+        paths: ["css/campaign-newyork.css", "js/c-newyork.js"],
+      },
+    ],
     nextSummary:
       "키보드로도 메뉴를 탐색할 수 있도록 접근성을 보완하고, 화면 크기별 글자 줄바꿈과 애니메이션이 안정적으로 동작하는지 점검하겠습니다.",
     lessonLabel: "배운 점",
