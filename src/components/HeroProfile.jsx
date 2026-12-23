@@ -5,6 +5,7 @@ import profileImg from "../assets/profile-img.png";
 import capImg from "../assets/cap.svg";
 import headphoneImg from "../assets/headphone.svg";
 import swimImg from "../assets/swim.svg";
+import { certifications } from "../data/portfolio";
 
 const ORBIT = [
   { key: "cap", src: capImg, deg: -58, w: 27 },
@@ -65,6 +66,17 @@ export default function HeroProfile() {
             <br />
             화면의 동작과 사용 흐름을 확인하며 완성도를 높입니다.
           </p>
+          <div className="profile-certifications">
+            <h4>자격증</h4>
+            <ul>
+              {certifications.map(({ name, date }) => (
+                <li key={name}>
+                  <span>{name}</span>
+                  <time dateTime={date.replace(".", "-")}>{date}</time>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>

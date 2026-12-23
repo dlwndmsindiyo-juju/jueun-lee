@@ -77,6 +77,13 @@ export const education = {
   course: "UXUI디자인 웹 프론트엔드개발 부트캠프",
   location: "서울",
   period: "2026.06.30 ~ 2026.12.15",
+  // 학력
+  school: {
+    name: "서울종합예술실용학교",
+    major: "실용무용전공",
+    period: "2017.02 ~ 2019.02",
+    status: "졸업",
+  },
   achievementsTitle: "주요 활동 및 성과",
   achievements: [
     "2·3차 팀 프로젝트에서 팀장 및 프론트엔드 메인 개발 담당",
@@ -84,6 +91,12 @@ export const education = {
     "GitHub 협업, 배포 환경 점검 및 README 문서화",
   ],
 };
+// 자격증
+export const certifications = [
+  { name: "웹디자인개발기능사 (필기 합격)", date: "2026.01" },
+  { name: "GTQ 1급", date: "2025.05" },
+  { name: "컴퓨터활용능력 2급", date: "2024.11" },
+];
 // 카드 데이터. 상세 페이지는 같은 id의 projectDetails 데이터를 사용합니다.
 export const projects = {
   title: "Project",
