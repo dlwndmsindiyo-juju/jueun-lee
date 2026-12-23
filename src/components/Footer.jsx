@@ -1,17 +1,23 @@
-import { Link } from 'react-router-dom';
-import { footer } from '../data/portfolio';
+import { Link } from "react-router-dom";
+import { footer } from "../data/portfolio";
+import footerLogo from "../assets/footer-logo.svg";
 
 // '#home' → '/', '#skills' → '/#skills' (어느 페이지에서든 홈의 해당 섹션으로 이동)
-const toPath = (href) => (href === '#home' ? '/' : `/${href}`);
+const toPath = (href) => (href === "#home" ? "/" : `/${href}`);
 
 const Links = ({ items }) => (
   <ul>
     {items.map((l) => (
       <li key={l.label}>
-        {l.href.startsWith('#') ? (
+        {l.href.startsWith("#") ? (
           <Link to={toPath(l.href)}>{l.label}</Link>
         ) : (
-          <a href={l.href} {...(l.external ? { target: '_blank', rel: 'noreferrer' } : {})}>{l.label}</a>
+          <a
+            href={l.href}
+            {...(l.external ? { target: "_blank", rel: "noreferrer" } : {})}
+          >
+            {l.label}
+          </a>
         )}
       </li>
     ))}
@@ -32,9 +38,9 @@ export default function Footer() {
         </div>
       </div>
 
-      <p className="site-footer__big" aria-label={footer.bigText.join(' ')}>
-        {footer.bigText.map((line) => <span key={line} aria-hidden="true">{line}</span>)}
-      </p>
+      <div className="site-footer__big">
+        <img src={footerLogo} alt="Web Publisher & Frontend" />
+      </div>
 
       <p className="site-footer__copy">{footer.copyright}</p>
     </footer>

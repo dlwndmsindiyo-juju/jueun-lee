@@ -22,12 +22,14 @@
 }
 
 .site-header__logo {
-  font-family: Georgia, serif;
-  font-weight: 700;
-  font-size: 1.25rem;
-  color: var(--main-color);
-  text-decoration: none;
-  letter-spacing: -0.02em;
+  display: block;
+  flex-shrink: 0;
+}
+
+.site-header__logo img {
+  display: block;
+  width: 7rem;
+  height: auto;
 }
 
 .site-header__nav ul {
@@ -380,18 +382,58 @@
 }
 
 .hero-homepage__controls button {
-  min-height: 2.25rem;
-  padding: 0.5rem 0.875rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.125rem;
   border: 0.0625rem solid #ded6d0;
-  border-radius: 1.875rem;
+  border-radius: 2rem;
   background: transparent;
-  font-size: 0.75rem;
+  color: var(--text-primary-color);
+  font-size: 0.875rem;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.2s ease;
 }
 
-.hero-homepage__controls button:hover {
-  background: var(--text-primary-color);
-  border-color: var(--text-primary-color);
-  color: var(--body-background);
+.hero-homepage__controls button:first-child,
+.hero-homepage__controls button:last-child {
+  flex: 0 0 2.75rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 1.125rem;
+}
+
+.hero-homepage__controls button:focus-visible,
+.hero-homepage__controls button[aria-pressed="true"] {
+  background: var(--main-color);
+  border-color: var(--main-color);
+  color: #fff;
+}
+
+.hero-homepage__controls button:focus-visible {
+  outline: 0.125rem solid var(--main-color);
+  outline-offset: 0.1875rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-homepage__controls button:hover {
+    background: var(--main-color);
+    border-color: var(--main-color);
+    color: #fff;
+    transform: translateY(-0.125rem);
+  }
+}
+
+.hero-homepage__controls button:active {
+  transform: scale(0.95);
 }
 
 .is-ready .hero-homepage__labels,
@@ -462,30 +504,6 @@
   }
 }
 
-@media (max-width: 48rem) {
-  .hero-homepage__labels {
-    gap: 0.5rem 1.125rem;
-    margin-top: 1.25rem;
-  }
-
-  .hero-homepage__labels button {
-    font-size: 0.75rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
-  }
-
-  .is-ready .hero-homepage__title {
-    opacity: 0;
-  }
-}
-
 /* 인트로 */
 html.intro-playing {
   overflow: hidden;
@@ -526,21 +544,6 @@ html.intro-playing {
   transform: none;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .site-header {
-    opacity: 1;
-    transform: none;
-  }
-
-  .is-ready .hero-homepage__canvas,
-  .is-ready .hero-homepage__labels,
-  .is-ready .hero-homepage__controls,
-  [data-reveal] {
-    opacity: 1;
-    transform: none;
-  }
-}
-
 /* 페이지 스크롤 */
 html {
   scroll-behavior: smooth;
@@ -556,14 +559,7 @@ html {
   transform: translateX(8.75rem);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  [data-reveal="left"],
-  [data-reveal="right"] {
-    transform: none;
-  }
-}
-
-/* 모바일 메뉴 */
+/* 메뉴 버튼 */
 .site-header__toggle {
   width: 2.5rem;
   height: 2.5rem;
@@ -590,50 +586,6 @@ html {
 .site-header__toggle-icon {
   background: currentColor;
   mask: url("./assets/ham.svg") center / contain no-repeat;
-}
-
-@media (max-width: 64rem) {
-  .site-header__inner {
-    padding: 0 1.5rem;
-  }
-
-  .site-header__toggle {
-    display: grid;
-    place-items: center;
-  }
-
-  .site-header__nav {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    max-height: 0;
-    overflow: hidden;
-    background: #fcf9f7;
-    border-bottom: 0.0625rem solid #ede4de;
-    visibility: hidden;
-    transition:
-      max-height 0.3s ease,
-      visibility 0s 0.3s;
-  }
-
-  .site-header__nav.is-open {
-    max-height: 20rem;
-    visibility: visible;
-    transition: max-height 0.3s ease;
-  }
-
-  .site-header__nav ul {
-    flex-direction: column;
-    gap: 0;
-    padding: 0.5rem 1.5rem 1.25rem;
-  }
-
-  .site-header__nav a {
-    display: block;
-    padding: 0.75rem 0;
-    border-bottom: 0.0625rem solid #f1e9e4;
-  }
 }
 
 /* 공통 섹션 */
@@ -858,7 +810,7 @@ html {
   background-size: 100% 100%;
 }
 
-@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+@supports (-webkit-background-clip: text) or (background-clip: text) {
   .edu-card__list.is-armed .edu-hl,
   .profile-highlight {
     color: transparent;
@@ -887,13 +839,6 @@ html {
       100% 100%,
       100% 100%,
       100% 100%;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .edu-card__list.is-armed .edu-hl,
-  .profile-highlight {
-    transition: none;
   }
 }
 
@@ -1153,16 +1098,14 @@ html {
 }
 
 .site-footer__big {
-  margin: 5rem 0 2.5rem;
-  text-align: center;
-  font:
-    700 clamp(1.875rem, 8.5vw, 8.5rem)/1.1 Georgia,
-    serif;
-  letter-spacing: 0.025em;
+  margin: 5rem auto 2.5rem;
+  max-width: 61.5rem;
 }
 
-.site-footer__big span {
+.site-footer__big img {
   display: block;
+  width: 100%;
+  height: auto;
 }
 
 .site-footer__copy {
@@ -1170,47 +1113,6 @@ html {
   text-align: center;
   font-size: 0.8rem;
   opacity: 0.8;
-}
-
-@media (max-width: 48rem) {
-  .skills-card,
-  .project-row {
-    grid-template-columns: 1fr;
-    min-height: 0;
-  }
-
-  .project-row.is-reverse .project-row__media {
-    order: 0;
-  }
-
-  .project-row__media {
-    min-height: 20rem;
-  }
-
-  .project-row__body {
-    padding: 2.5rem 1.5rem;
-  }
-
-  .project-group__label {
-    padding: 0 1.5rem;
-  }
-
-  [data-reveal="left"] {
-    transform: translateX(-3.75rem);
-  }
-
-  [data-reveal="right"] {
-    transform: translateX(3.75rem);
-  }
-
-  .to-top {
-    right: 1rem;
-    bottom: 1rem;
-  }
-
-  .site-footer {
-    padding: 3.5rem 1.5rem 1.5rem;
-  }
 }
 
 .project-row__media video {
@@ -1614,33 +1516,6 @@ html {
   opacity: 0.9;
 }
 
-@media (max-width: 56.25rem) {
-  .kpis {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .feat-grid,
-  .cmp-grid,
-  .steps,
-  .facts {
-    grid-template-columns: 1fr;
-  }
-
-  .facts {
-    gap: 1.5rem;
-  }
-}
-
-@media (max-width: 48rem) {
-  .dsec {
-    padding: 3.5rem 1.25rem;
-  }
-
-  .detail-hero__img {
-    height: 50vh;
-  }
-}
-
 .detail-hero__img video {
   width: 100%;
   height: 100%;
@@ -1697,7 +1572,154 @@ html {
   transform: none;
 }
 
+:root {
+  font-size: 100%;
+}
+
+.hero-profile-desc-main,
+.hero-profile-desc-top,
+.hero-profile-meta {
+  color: #555b65;
+}
+
+.hero-profile-desc-main {
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.section-head__desc {
+  max-width: 48rem;
+  margin-inline: auto;
+}
+
+/* 태블릿 */
+@media (max-width: 64rem) {
+  .site-header__inner {
+    padding: 0 1.5rem;
+  }
+
+  .site-header__toggle {
+    display: grid;
+    place-items: center;
+  }
+
+  .site-header__nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-height: 0;
+    overflow: hidden;
+    background: #fcf9f7;
+    border-bottom: 0.0625rem solid #ede4de;
+    visibility: hidden;
+    transition:
+      max-height 0.3s ease,
+      visibility 0s 0.3s;
+  }
+
+  .site-header__nav.is-open {
+    max-height: 20rem;
+    visibility: visible;
+    transition: max-height 0.3s ease;
+  }
+
+  .site-header__nav ul {
+    flex-direction: column;
+    gap: 0;
+    padding: 0.5rem 1.5rem 1.25rem;
+  }
+
+  .site-header__nav a {
+    display: block;
+    border-bottom: 0.0625rem solid #f1e9e4;
+  }
+
+  .hero-homepage__stage {
+    height: var(--hero-stage-height, 32rem);
+  }
+}
+
+/* 태블릿 상세 */
+@media (max-width: 56.25rem) {
+  .kpis {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .feat-grid,
+  .cmp-grid,
+  .steps,
+  .facts {
+    grid-template-columns: 1fr;
+  }
+
+  .facts {
+    gap: 1.5rem;
+  }
+}
+
+/* 모바일 */
 @media (max-width: 48rem) {
+  .hero-homepage__labels {
+    gap: 0.5rem 1.125rem;
+    margin-top: 1.25rem;
+  }
+
+  .hero-homepage__labels button {
+    font-size: 0.75rem;
+  }
+
+  .skills-card,
+  .project-row {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .project-row.is-reverse .project-row__media {
+    order: 0;
+  }
+
+  .project-row__media {
+    min-height: 20rem;
+  }
+
+  .project-row__body {
+    padding: 2.5rem 1.5rem;
+  }
+
+  .project-group__label {
+    padding: 0 1.5rem;
+  }
+
+  [data-reveal="left"] {
+    transform: translateX(-3.75rem);
+  }
+
+  [data-reveal="right"] {
+    transform: translateX(3.75rem);
+  }
+
+  .to-top {
+    right: 1rem;
+    bottom: 1rem;
+  }
+
+  .site-footer {
+    padding: 3.5rem 1.5rem 1.5rem;
+  }
+
+  .site-footer__big {
+    margin: 3rem auto 2rem;
+  }
+
+  .dsec {
+    padding: 3.5rem 1.25rem;
+  }
+
+  .detail-hero__img {
+    height: 50vh;
+  }
+
   .section {
     padding: 2.5rem 1rem;
   }
@@ -1828,29 +1850,7 @@ html {
   .hero-bottom-section {
     padding-top: 1.5rem;
   }
-}
 
-:root {
-  font-size: 100%;
-}
-
-.hero-profile-desc-main,
-.hero-profile-desc-top,
-.hero-profile-meta {
-  color: #555b65;
-}
-
-.hero-profile-desc-main {
-  font-size: 1rem;
-  line-height: 1.8;
-}
-
-.section-head__desc {
-  max-width: 48rem;
-  margin-inline: auto;
-}
-
-@media (max-width: 48rem) {
   .hero-profile-container {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
@@ -1896,9 +1896,39 @@ html {
   }
 }
 
-/* 히어로 반응형 */
-@media (max-width: 64rem) {
-  .hero-homepage__stage {
-    height: var(--hero-stage-height, 32rem);
+/* 모션 감소 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .is-ready .hero-homepage__title {
+    opacity: 0;
+  }
+
+  .site-header {
+    opacity: 1;
+    transform: none;
+  }
+
+  .is-ready .hero-homepage__canvas,
+  .is-ready .hero-homepage__labels,
+  .is-ready .hero-homepage__controls,
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+
+  [data-reveal="left"],
+  [data-reveal="right"] {
+    transform: none;
+  }
+
+  .edu-card__list.is-armed .edu-hl,
+  .profile-highlight {
+    transition: none;
   }
 }

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { getHeaderHeight, getRootFontSize } from "../utils/layout";
+import logo from "../assets/logo.svg";
 
 const MENUS = [
   ["home", "Home"],
@@ -54,7 +55,7 @@ export default function Header() {
     <header className="site-header">
       <div className="site-header__inner">
         <Link className="site-header__logo" to="/">
-          JUEUN LEE
+          <img src={logo} alt="JUEUN LEE" />
         </Link>
 
         <nav
