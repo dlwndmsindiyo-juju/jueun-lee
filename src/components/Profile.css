@@ -22,7 +22,32 @@
 }
 
 .profile-section .hero-profile-name {
-  margin-block: 1rem 0.75rem;
+  margin: 0 0 0.375rem;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.profile-section .hero-profile-subtitle {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.profile-section .hero-profile-desc-top {
+  margin-top: 1.5rem;
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--text-primary-color);
+}
+
+.profile-section .hero-profile-desc-main {
+  margin-top: 1rem;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.75;
+  word-break: keep-all;
 }
 
 /* Education */
@@ -106,7 +131,13 @@
 .profile-skills__marquee {
   overflow: hidden;
   padding-block: 0.5rem 1rem;
-  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 5%,
+    #000 95%,
+    transparent
+  );
 }
 
 .profile-skills__track {
@@ -169,8 +200,12 @@
 }
 
 @keyframes skill-flow {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 @media (max-width: 64rem) {

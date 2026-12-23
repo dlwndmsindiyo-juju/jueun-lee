@@ -50,17 +50,15 @@ export default function HeroProfile() {
           </div>
         </div>
         <div className="hero-profile-info">
-          <div className="hero-profile-subtitle">
-            WEB PUBLISHER & FRONTEND DEVELOPER / 2026
-          </div>
-          <div className="hero-profile-desc-top">
+          <h3 className="hero-profile-name">이주은</h3>
+          <p className="hero-profile-subtitle">
+            WEB PUBLISHER & FRONTEND DEVELOPER
+          </p>
+          <p className="hero-profile-desc-top">
             화면을 <mark className="profile-highlight">관찰</mark>하고, 원인을{" "}
             <mark className="profile-highlight">분석</mark>해 문제를{" "}
             <mark className="profile-highlight">해결</mark>합니다.
-          </div>
-
-          <h3 className="hero-profile-name">이주은</h3>
-
+          </p>
           <p className="hero-profile-desc-main">
             디자인 의도를 반영해 반응형 화면을 구현하고, JavaScript와 React로
             사용자 인터랙션을 연결합니다.
