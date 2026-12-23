@@ -22,6 +22,7 @@
 }
 
 .site-header__logo {
+  font-family: Georgia, serif;
   font-weight: 700;
   font-size: 1.25rem;
   color: var(--main-color);
