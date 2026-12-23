@@ -7,7 +7,7 @@ export const projectDetails = {
     title: "BALENCIAGA / 브랜드 웹사이트 리뉴얼",
     kicker: "TEAM PROJECT 01",
     summary:
-      "브랜드의 분위기를 유지하면서 상품 탐색과 캠페인 콘텐츠의 접근성을 개선한 반응형 웹 퍼블리싱 프로젝트입니다.",
+      "브랜드의 분위기를 유지하면서 상품 탐색과 캠페인 콘텐츠의 접근성을 개선한 HTML·CSS·JavaScript 기반 반응형 웹 퍼블리싱 프로젝트입니다.",
     stack: ["HTML", "CSS", "JavaScript", "Figma", "Swiper", "GSAP"],
     image: balenciagaImage,
     link: {

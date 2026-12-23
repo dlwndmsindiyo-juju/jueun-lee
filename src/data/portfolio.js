@@ -96,7 +96,7 @@ export const projects = {
           title: "BALENCIAGA",
           roleLabel: "웹 디자인 및 퍼블리싱 · 헤더·서브페이지",
           cardSummary:
-            "반응형 헤더·상품 목록·캠페인 화면 구현 및 메뉴 탐색 구조 개선",
+            "HTML·CSS·JavaScript 기반 반응형 헤더·상품 목록·캠페인 화면 구현 및 메뉴 탐색 구조 개선",
           subtitle: "01 / 발렌시아가 리뉴얼 프로젝트",
           summary: projectDetails.balenciaga.summary,
           stack: projectDetails.balenciaga.stack,
